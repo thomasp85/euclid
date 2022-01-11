@@ -33,6 +33,8 @@
 <![endif]-->
 </head>
 <body data-spy="scroll" data-target="#toc">
+    
+
     <div class="container template-home">
       <header><div class="navbar navbar-default navbar-fixed-top" role="navigation">
   <div class="container">
@@ -45,26 +47,20 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="index.html">euclid</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">0.0.0.9000</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.0.0.9000</span>
       </span>
     </div>
 
     <div id="navbar" class="navbar-collapse collapse">
       <ul class="nav navbar-nav">
 <li>
-  <a href="index.html">
-    <span class="fas fa fas fa-home fa-lg"></span>
-     
-  </a>
-</li>
-<li>
   <a href="reference/index.html">Reference</a>
 </li>
       </ul>
 <ul class="nav navbar-nav navbar-right">
 <li>
-  <a href="https://github.com/thomasp85/euclid/">
-    <span class="fab fa fab fa-github fa-lg"></span>
+  <a href="https://github.com/thomasp85/euclid/" class="external-link">
+    <span class="fab fa-github fa-lg"></span>
      
   </a>
 </li>
@@ -80,30 +76,29 @@
 
       </header><div class="row">
   <div class="contents col-md-9">
-<div id="euclid-" class="section level1">
-<div class="page-header"><h1 class="hasAnchor">
-<a href="#euclid-" class="anchor"></a>euclid <a href="https://euclid.data-imaginist.com"><img src="reference/figures/logo.png" align="right" height="138.5"></a>
+<div class="section level1">
+<div class="page-header"><h1 id="euclid-">euclid <a href="https://euclid.data-imaginist.com" class="external-link"><img src="reference/figures/logo.png" align="right" height="138.5"></a>
+<a class="anchor" aria-label="anchor" href="#euclid-"></a>
 </h1></div>
 <!-- badges: start -->
 
-<!-- badges: end -->
 <p>The purpose of euclid is to provide a new unified foundation for computational geometry in R. It provides new data types for common low level geometric concepts such as lines, planes, points, triangles, etc. as well as a core of functionality relates to these primitives. Specialised geometric algorithms are intended to extend this package so that e.g. Tessellation will live in it’s own package but use the foundation laid out in euclid.</p>
-<p>At its core euclid is an interface to the CGAL library for computational geometry. More specifically, it provides access to the functionality in the <a href="https://doc.cgal.org/4.14.3/Kernel_23/index.html">2D and 3D Linear Geometry Kernel</a>. The CGAL foundation means that computations with euclid are exact and free of the imprecision attached to working with floating point numbers. This is very important for geometry since floating point errors can compound and lead to failures in geometric predicates at the core of many geometric algorithms. To achieve this, data in euclid is never converted to R data structures but remain as pointers to CGAL structures unless specifically converted to numerics (in which case the floating point world kicks in)</p>
-<div id="installation" class="section level2">
-<h2 class="hasAnchor">
-<a href="#installation" class="anchor"></a>Installation</h2>
+<p>At its core euclid is an interface to the CGAL library for computational geometry. More specifically, it provides access to the functionality in the <a href="https://doc.cgal.org/4.14.3/Kernel_23/index.html" class="external-link">2D and 3D Linear Geometry Kernel</a>. The CGAL foundation means that computations with euclid are exact and free of the imprecision attached to working with floating point numbers. This is very important for geometry since floating point errors can compound and lead to failures in geometric predicates at the core of many geometric algorithms. To achieve this, data in euclid is never converted to R data structures but remain as pointers to CGAL structures unless specifically converted to numerics (in which case the floating point world kicks in)</p>
+<div class="section level2">
+<h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
+</h2>
 <p>For now, euclid can be installed from github using remotes:</p>
-<div class="sourceCode" id="cb1"><pre class="downlit">
-<span class="co"># install.packages("remotes")</span>
-<span class="fu">remotes</span><span class="fu">::</span><span class="fu"><a href="https://remotes.r-lib.org/reference/install_github.html">install_github</a></span><span class="op">(</span><span class="st">"thomasp85/euclid"</span><span class="op">)</span></pre></div>
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span class="co"># install.packages("remotes")</span>
+<span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"thomasp85/euclid"</span><span class="op">)</span></code></pre></div>
 </div>
-<div id="data-types" class="section level2">
-<h2 class="hasAnchor">
-<a href="#data-types" class="anchor"></a>Data types</h2>
+<div class="section level2">
+<h2 id="data-types">Data types<a class="anchor" aria-label="anchor" href="#data-types"></a>
+</h2>
 <p>The core of euclid is a set of new primitive vector types that model 2 and 3 dimensional geometric objects. The following types are present:</p>
-<div id="2-and-3-dimensions" class="section level3">
-<h3 class="hasAnchor">
-<a href="#2-and-3-dimensions" class="anchor"></a>2 and 3 dimensions</h3>
+<div class="section level3">
+<h3 id="2-and-3-dimensions">2 and 3 dimensions<a class="anchor" aria-label="anchor" href="#2-and-3-dimensions"></a>
+</h3>
 <ul>
 <li><p>Circles</p></li>
 <li><p>Directions</p></li>
@@ -116,16 +111,16 @@
 <li><p>Vectors</p></li>
 </ul>
 </div>
-<div id="2-dimensions" class="section level3">
-<h3 class="hasAnchor">
-<a href="#2-dimensions" class="anchor"></a>2 dimensions</h3>
+<div class="section level3">
+<h3 id="2-dimensions">2 dimensions<a class="anchor" aria-label="anchor" href="#2-dimensions"></a>
+</h3>
 <ul>
 <li>Iso rectangles</li>
 </ul>
 </div>
-<div id="3-dimensions" class="section level3">
-<h3 class="hasAnchor">
-<a href="#3-dimensions" class="anchor"></a>3 dimensions</h3>
+<div class="section level3">
+<h3 id="3-dimensions">3 dimensions<a class="anchor" aria-label="anchor" href="#3-dimensions"></a>
+</h3>
 <ul>
 <li><p>Iso cubes</p></li>
 <li><p>Planes</p></li>
@@ -133,9 +128,9 @@
 <li><p>Tetrahedrons</p></li>
 </ul>
 </div>
-<div id="special-vector-types" class="section level3">
-<h3 class="hasAnchor">
-<a href="#special-vector-types" class="anchor"></a>Special vector types</h3>
+<div class="section level3">
+<h3 id="special-vector-types">Special vector types<a class="anchor" aria-label="anchor" href="#special-vector-types"></a>
+</h3>
 <p>In addition to the geometric data types, euclid also provides these primitive vector types:</p>
 <ul>
 <li><p>Exact numerics</p></li>
@@ -144,21 +139,21 @@
 </ul>
 </div>
 </div>
-<div id="example" class="section level2">
-<h2 class="hasAnchor">
-<a href="#example" class="anchor"></a>Example</h2>
+<div class="section level2">
+<h2 id="example">Example<a class="anchor" aria-label="anchor" href="#example"></a>
+</h2>
 <p>The following example shows how to work with the different data types:</p>
-<div class="sourceCode" id="cb2"><pre class="downlit">
-<span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://r-euclid.com">euclid</a></span><span class="op">)</span>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://r-euclid.com">euclid</a></span><span class="op">)</span>
 
 <span class="co"># Construct some exact numbers</span>
-<span class="va">random_num</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/exact_numeric.html">exact_numeric</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="fl">20</span><span class="op">)</span><span class="op">)</span>
+<span class="va">random_num</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/exact_numeric.html">exact_numeric</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">20</span><span class="op">)</span><span class="op">)</span>
 
 <span class="co"># Exact numbers behave much like R numerics (though not everything is possible)</span>
 <span class="va">random_num</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span>
 <span class="co">#&gt; &lt;exact numerics [5]&gt;</span>
 <span class="co">#&gt; [1] -0.89691455  0.18484918  1.58784533 -1.13037567 -0.08025176</span>
-<span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="va">random_num</span><span class="op">)</span>
+<span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">random_num</span><span class="op">)</span>
 <span class="co">#&gt; &lt;exact numerics [1]&gt;</span>
 <span class="co">#&gt; [1] 1.984474</span>
 <span class="va">random_num</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span> <span class="op">*</span> <span class="fl">10</span>
@@ -167,7 +162,7 @@
 <span class="va">random_num</span><span class="op">[</span><span class="fl">5</span><span class="op">]</span> <span class="op">+</span> <span class="va">random_num</span><span class="op">[</span><span class="fl">16</span><span class="op">]</span>
 <span class="co">#&gt; &lt;exact numerics [1]&gt;</span>
 <span class="co">#&gt; [1] -2.391321</span>
-<span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">random_num</span><span class="op">)</span>
+<span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">random_num</span><span class="op">)</span>
 <span class="co">#&gt; &lt;exact numerics [1]&gt;</span>
 <span class="co">#&gt; [1] 3.909221</span>
 
@@ -184,93 +179,103 @@
 <span class="va">l</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/line.html">line</a></span><span class="op">(</span><span class="fu"><a href="reference/point.html">point</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0</span><span class="op">)</span>, <span class="fu"><a href="reference/vec.html">vec</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">7</span><span class="op">)</span><span class="op">)</span>
 
 <span class="co"># Which points lies on the positive side of the line?</span>
-<span class="va">p</span> <span class="op">%is_on_positive_side%</span> <span class="va">l</span>
+<span class="va">p</span> <span class="op"><a href="reference/location_predicates.html">%is_on_positive_side%</a></span> <span class="va">l</span>
 <span class="co">#&gt;  [1]  TRUE  TRUE FALSE  TRUE  TRUE FALSE FALSE  TRUE FALSE  TRUE</span>
 
 <span class="co"># Project points to line</span>
 <span class="va">p1</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/project.html">project</a></span><span class="op">(</span><span class="va">p</span>, <span class="va">l</span><span class="op">)</span>
 
 <span class="co"># Do the projected points lie on the line?</span>
-<span class="va">p1</span> <span class="op">%is_on%</span> <span class="va">l</span>
+<span class="va">p1</span> <span class="op"><a href="reference/location_predicates.html">%is_on%</a></span> <span class="va">l</span>
 <span class="co">#&gt;  [1] TRUE TRUE TRUE TRUE TRUE TRUE TRUE TRUE TRUE TRUE</span>
 
 <span class="co"># Construct a triangle from a random point to the extremes of the projected points</span>
-<span class="va">t</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/triangle.html">triangle</a></span><span class="op">(</span><span class="fu"><a href="reference/point.html">point</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">min</a></span><span class="op">(</span><span class="va">p1</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="va">p1</span><span class="op">)</span><span class="op">)</span>
+<span class="va">t</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/triangle.html">triangle</a></span><span class="op">(</span><span class="fu"><a href="reference/point.html">point</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min</a></span><span class="op">(</span><span class="va">p1</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">p1</span><span class="op">)</span><span class="op">)</span>
 <span class="va">t</span>
 <span class="co">#&gt; &lt;2D triangles [1]&gt;</span>
 <span class="co">#&gt; [1] [&lt;x:2.09, y:-1.2&gt;, &lt;x:-0.816, y:-1.9&gt;, &lt;x:0.675, y:1.57&gt;]</span>
 
 <span class="co"># Which points lies inside the triangle?</span>
-<span class="va">p</span> <span class="op">%is_inside%</span> <span class="va">t</span>
+<span class="va">p</span> <span class="op"><a href="reference/location_predicates.html">%is_inside%</a></span> <span class="va">t</span>
 <span class="co">#&gt;  [1] FALSE FALSE  TRUE FALSE FALSE FALSE  TRUE FALSE FALSE FALSE</span>
 
 <span class="co"># Visualise result</span>
-<span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">p</span>, pch <span class="op">=</span> <span class="fl">16</span><span class="op">)</span>
+<span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">p</span>, pch <span class="op">=</span> <span class="fl">16</span><span class="op">)</span>
 <span class="fu"><a href="reference/euclid_plot.html">euclid_plot</a></span><span class="op">(</span><span class="va">t</span><span class="op">)</span>
-<span class="fu"><a href="reference/euclid_plot.html">euclid_plot</a></span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="va">p</span> <span class="op">%is_inside%</span> <span class="va">t</span><span class="op">]</span>, cex <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></pre></div>
+<span class="fu"><a href="reference/euclid_plot.html">euclid_plot</a></span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="va">p</span> <span class="op"><a href="reference/location_predicates.html">%is_inside%</a></span> <span class="va">t</span><span class="op">]</span>, cex <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></code></pre></div>
 <p><img src="reference/figures/README-unnamed-chunk-3-1.png" width="100%"></p>
-<div class="sourceCode" id="cb3"><pre class="downlit">
-
-<span class="co"># Area of t (cannot be given exact for all geometries so is returned as numerics)</span>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span class="co"># Area of t (cannot be given exact for all geometries so is returned as numerics)</span>
 <span class="fu"><a href="reference/geometry_measures.html">approx_area</a></span><span class="op">(</span><span class="va">t</span><span class="op">)</span>
-<span class="co">#&gt; [1] -4.531123</span></pre></div>
+<span class="co">#&gt; [1] -4.531123</span></code></pre></div>
 </div>
-<div id="code-of-conduct" class="section level2">
-<h2 class="hasAnchor">
-<a href="#code-of-conduct" class="anchor"></a>Code of Conduct</h2>
-<p>Please note that the euclid project is released with a <a href="https://contributor-covenant.org/version/2/0/CODE_OF_CONDUCT.html">Contributor Code of Conduct</a>. By contributing to this project, you agree to abide by its terms.</p>
+<div class="section level2">
+<h2 id="code-of-conduct">Code of Conduct<a class="anchor" aria-label="anchor" href="#code-of-conduct"></a>
+</h2>
+<p>Please note that the euclid project is released with a <a href="https://contributor-covenant.org/version/2/0/CODE_OF_CONDUCT.html" class="external-link">Contributor Code of Conduct</a>. By contributing to this project, you agree to abide by its terms.</p>
 </div>
 </div>
   </div>
 
   <div class="col-md-3 hidden-xs hidden-sm" id="pkgdown-sidebar">
     <div class="links">
-<h2>Links</h2>
+<h2 data-toc-skip>Links</h2>
 <ul class="list-unstyled">
-<li>Browse source code at <br><a href="https://github.com/thomasp85/euclid/">https://​github.com/​thomasp85/​euclid/​</a>
-</li>
-<li>Report a bug at <br><a href="https://github.com/thomasp85/euclid/issues">https://​github.com/​thomasp85/​euclid/​issues</a>
-</li>
+<li><a href="https://github.com/thomasp85/euclid/" class="external-link">Browse source code</a></li>
+<li><a href="https://github.com/thomasp85/euclid/issues" class="external-link">Report a bug</a></li>
 </ul>
 </div>
+
 <div class="license">
-<h2>License</h2>
+<h2 data-toc-skip>License</h2>
 <ul class="list-unstyled">
 <li><a href="LICENSE.html">Full license</a></li>
-<li><small><a href="https://opensource.org/licenses/mit-license.php">MIT</a> + file <a href="LICENSE-text.html">LICENSE</a></small></li>
+<li><small><a href="https://opensource.org/licenses/mit-license.php" class="external-link">MIT</a> + file <a href="LICENSE-text.html">LICENSE</a></small></li>
 </ul>
 </div>
+
 <div class="community">
-<h2>Community</h2>
+<h2 data-toc-skip>Community</h2>
 <ul class="list-unstyled">
 <li><a href="CODE_OF_CONDUCT.html">Code of conduct</a></li>
 </ul>
 </div>
-<div class="developers">
-<h2>Developers</h2>
+
+<div class="citation">
+<h2 data-toc-skip>Citation</h2>
 <ul class="list-unstyled">
-<li>
-<a href="https://data-imaginist.com">Thomas Lin Pedersen</a> <br><small class="roles"> Author, maintainer </small> <a href="https://orcid.org/0000-0002-5147-4711" target="orcid.widget" aria-label="ORCID"><span class="fab fa-orcid orcid" aria-hidden="true"></span></a> </li>
+<li><a href="authors.html#citation">Citing euclid</a></li>
 </ul>
 </div>
 
-  <div class="dev-status">
-<h2>Dev status</h2>
+<div class="developers">
+<h2 data-toc-skip>Developers</h2>
 <ul class="list-unstyled">
-<li><a href="https://codecov.io/gh/thomasp85/euclid?branch=master"><img src="https://codecov.io/gh/thomasp85/euclid/branch/master/graph/badge.svg" alt="Codecov test coverage"></a></li>
-<li><a href="https://github.com/thomasp85/euclid/actions"><img src="https://github.com/thomasp85/euclid/workflows/R-CMD-check/badge.svg" alt="R build status"></a></li>
+<li>
+<a href="https://data-imaginist.com" class="external-link">Thomas Lin Pedersen</a> <br><small class="roles"> Author, maintainer </small> <a href="https://orcid.org/0000-0002-5147-4711" target="orcid.widget" aria-label="ORCID" class="external-link"><span class="fab fa-orcid orcid" aria-hidden="true"></span></a> </li>
 </ul>
 </div>
+
+<div class="dev-status">
+<h2 data-toc-skip>Dev status</h2>
+<ul class="list-unstyled">
+<li><a href="https://github.com/thomasp85/euclid/actions" class="external-link"><img src="https://github.com/thomasp85/euclid/workflows/R-CMD-check/badge.svg" alt="R-CMD-check"></a></li>
+<li><a href="https://codecov.io/gh/thomasp85/euclid?branch=master" class="external-link"><img src="https://codecov.io/gh/thomasp85/euclid/branch/master/graph/badge.svg" alt="Codecov test coverage"></a></li>
+</ul>
 </div>
+
+  </div>
 </div>
 
 
       <footer><div class="copyright">
-  <p>Developed by <a href="https://data-imaginist.com">Thomas Lin Pedersen</a>.</p>
+  <p></p>
+<p>Developed by <a href="https://data-imaginist.com" class="external-link">Thomas Lin Pedersen</a>.</p>
 </div>
 
 <div class="pkgdown">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/">pkgdown</a> 1.6.1.</p>
+  <p></p>
+<p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.0.1.</p>
 </div>
 
       </footer>
@@ -278,6 +283,8 @@
 
   
 
+
+  
 
   </body>
 </html>

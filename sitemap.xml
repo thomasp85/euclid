@@ -1,6 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://r-euclid.com/404.html</loc>
+  </url>
+  <url>
+    <loc>https://r-euclid.com/CODE_OF_CONDUCT.html</loc>
+  </url>
+  <url>
+    <loc>https://r-euclid.com/LICENSE-text.html</loc>
+  </url>
+  <url>
+    <loc>https://r-euclid.com/LICENSE.html</loc>
+  </url>
+  <url>
+    <loc>https://r-euclid.com/authors.html</loc>
+  </url>
+  <url>
     <loc>https://r-euclid.com/index.html</loc>
   </url>
   <url>
@@ -68,6 +83,9 @@
   </url>
   <url>
     <loc>https://r-euclid.com/reference/in_order.html</loc>
+  </url>
+  <url>
+    <loc>https://r-euclid.com/reference/index.html</loc>
   </url>
   <url>
     <loc>https://r-euclid.com/reference/intersection.html</loc>
