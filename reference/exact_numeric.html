@@ -34,6 +34,9 @@ before use."><meta property="og:image" content="https://r-euclid.com/reference/f
 
     <div id="navbar" class="navbar-collapse collapse">
       <ul class="nav navbar-nav"><li>
+  <a href="../articles/euclid.html">Get started</a>
+</li>
+<li>
   <a href="../reference/index.html">Reference</a>
 </li>
       </ul><ul class="nav navbar-nav navbar-right"><li>
@@ -99,7 +102,7 @@ non-finite value will be converted to that.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span class="co"># Standard use</span></span>
 <span class="r-in"><span class="fu">exact_numeric</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span><span class="op">)</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;exact numerics [5]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.52422722 0.80242440 0.07262395 0.94187193 0.59093411</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.187112001 0.562481897 0.381019391 0.114737562 0.007268585</span>
 <span class="r-in"></span>
 <span class="r-in"><span class="co"># Non-finite numbers are all converted to NA</span></span>
 <span class="r-in"><span class="fu">exact_numeric</span><span class="op">(</span><span class="cn">NaN</span><span class="op">)</span></span>

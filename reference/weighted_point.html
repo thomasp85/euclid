@@ -28,6 +28,9 @@ converted to points however."><meta property="og:image" content="https://r-eucli
 
     <div id="navbar" class="navbar-collapse collapse">
       <ul class="nav navbar-nav"><li>
+  <a href="../articles/euclid.html">Get started</a>
+</li>
+<li>
   <a href="../reference/index.html">Reference</a>
 </li>
       </ul><ul class="nav navbar-nav navbar-right"><li>
@@ -98,21 +101,21 @@ coordinate and a weight.</p></li>
 <span class="r-in"><span class="va">wp</span> <span class="op">&lt;-</span> <span class="fu">weighted_point</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span><span class="op">)</span></span>
 <span class="r-in"><span class="va">wp</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D point_ws [5]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:5, y:2, w:0.754&gt; &lt;x:2, y:4, w:0.171&gt; &lt;x:1, y:1, w:0.683&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [4] &lt;x:4, y:5, w:0.975&gt; &lt;x:3, y:3, w:0.838&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:4, y:5, w:0.436&gt;  &lt;x:3, y:1, w:0.215&gt;  &lt;x:1, y:4, w:0.0794&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [4] &lt;x:2, y:3, w:0.777&gt;  &lt;x:5, y:2, w:0.253&gt; </span>
 <span class="r-in"></span>
 <span class="r-in"><span class="co"># Convert to point</span></span>
 <span class="r-in"><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="point.html">as_point</a></span><span class="op">(</span><span class="va">wp</span><span class="op">)</span></span>
 <span class="r-in"><span class="va">p</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D points [5]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:5, y:2&gt; &lt;x:2, y:4&gt; &lt;x:1, y:1&gt; &lt;x:4, y:5&gt; &lt;x:3, y:3&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:4, y:5&gt; &lt;x:3, y:1&gt; &lt;x:1, y:4&gt; &lt;x:2, y:3&gt; &lt;x:5, y:2&gt;</span>
 <span class="r-in"></span>
 <span class="r-in"><span class="co"># Construct from point and weight</span></span>
 <span class="r-in"></span>
 <span class="r-in"><span class="fu">weighted_point</span><span class="op">(</span><span class="va">p</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">)</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D point_ws [5]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:5, y:2, w:1&gt; &lt;x:2, y:4, w:2&gt; &lt;x:1, y:1, w:3&gt; &lt;x:4, y:5, w:4&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [5] &lt;x:3, y:3, w:5&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:4, y:5, w:1&gt; &lt;x:3, y:1, w:2&gt; &lt;x:1, y:4, w:3&gt; &lt;x:2, y:3, w:4&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [5] &lt;x:5, y:2, w:5&gt;</span>
 <span class="r-in"></span>
 </code></pre></div>
     </div>
