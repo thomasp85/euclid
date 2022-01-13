@@ -82,11 +82,26 @@ roll.</p>
     <div id="ref-usage">
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="fu">affine_identity</span><span class="op">(</span>dim <span class="op">=</span> <span class="fl">2L</span><span class="op">)</span>
 
-<span class="fu">affine_matrix</span><span class="op">(</span><span class="va">x</span><span class="op">)</span>
+<span class="fu">affine_matrix</span><span class="op">(</span><span class="va">mat</span><span class="op">)</span>
 
 <span class="fu">affine_translate</span><span class="op">(</span><span class="va">vec</span><span class="op">)</span>
 
 <span class="fu">affine_scale</span><span class="op">(</span><span class="va">fac</span>, dim <span class="op">=</span> <span class="fl">2L</span><span class="op">)</span>
+
+<span class="fu">affine_scale2</span><span class="op">(</span>x <span class="op">=</span> <span class="fl">1</span>, y <span class="op">=</span> <span class="fl">1</span>, z <span class="op">=</span> <span class="cn">NA</span>, dim <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span>
+
+<span class="fu">affine_shear</span><span class="op">(</span>
+  x <span class="op">=</span> <span class="cn">NA</span>,
+  y <span class="op">=</span> <span class="cn">NA</span>,
+  xy <span class="op">=</span> <span class="cn">NA</span>,
+  xz <span class="op">=</span> <span class="cn">NA</span>,
+  yx <span class="op">=</span> <span class="cn">NA</span>,
+  yz <span class="op">=</span> <span class="cn">NA</span>,
+  zx <span class="op">=</span> <span class="cn">NA</span>,
+  zy <span class="op">=</span> <span class="cn">NA</span>
+<span class="op">)</span>
+
+<span class="fu">affine_reflect</span><span class="op">(</span>x <span class="op">=</span> <span class="cn">FALSE</span>, y <span class="op">=</span> <span class="cn">FALSE</span>, z <span class="op">=</span> <span class="cn">FALSE</span>, dim <span class="op">=</span> <span class="fl">2L</span><span class="op">)</span>
 
 <span class="fu">affine_rotate</span><span class="op">(</span><span class="va">rho</span>, axis <span class="op">=</span> <span class="cn">NA</span>, direction <span class="op">=</span> <span class="cn">NA</span>, yaw <span class="op">=</span> <span class="cn">NA</span>, pitch <span class="op">=</span> <span class="cn">NA</span>, roll <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span>
 
@@ -103,7 +118,7 @@ roll.</p>
     <h2>Arguments</h2>
     <dl><dt>dim</dt>
 <dd><p>The dimensionality of the transformation matrix</p></dd>
-<dt>x</dt>
+<dt>mat</dt>
 <dd><p>An object that can be converted to an affine transformation matrix
 vector. Matrices and arrays can be converted provided they have the correct
 dimensions. List of matrices can be converted provided that all matrices have
@@ -112,6 +127,9 @@ the same dimensions and that the dimensions is correct</p></dd>
 <dd><p>A vector of vectors or an object convertible to one</p></dd>
 <dt>fac</dt>
 <dd><p>A scaling factor to apply</p></dd>
+<dt>x, y, z, xy, xz, yx, yz, zx, zy</dt>
+<dd><p>Scaling and shearing factors for each separate
+dimension/plane, or flags to indicate whether to reflect on the given axis</p></dd>
 <dt>rho</dt>
 <dd><p>An angle in radians to rotate (counterclockwise)</p></dd>
 <dt>axis</dt>
@@ -124,6 +142,14 @@ the same dimensions and that the dimensions is correct</p></dd>
     <div id="value">
     <h2>Value</h2>
     <p>An <code>euclid_affine_transformation</code> vector</p>
+    </div>
+    <div id="note">
+    <h2>Note</h2>
+    <p>Circles and spheres only transforms correctly with euclidean
+transformations (i.e. translation, rotations, and reflection) as well as
+scaling by the same factor along all dimensions (as provided by
+<code>affine_scaling()</code>). Shearing and stretching/squeezing will only affect the
+location of the center, not the circularity of the geometry.</p>
     </div>
 
     <div id="ref-examples">
