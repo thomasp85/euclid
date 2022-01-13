@@ -103,6 +103,8 @@ vectors:</p><ul><li><p><code><a href="https://rdrr.io/r/base/matrix.html" class=
 <li><p><code><a href="https://rdrr.io/r/utils/str.html" class="external-link">str()</a></code> - provides a condensed view of the vector</p></li>
 <li><p><code><a href="https://rdrr.io/r/base/length.html" class="external-link">length()</a></code> - gives the number of geometries in the vector</p></li>
 <li><p><code><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep()</a></code> - replicates elements in the vector</p></li>
+<li><p><code><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq()</a></code> - interpolate between two geometries of the same type and
+dimensionality</p></li>
 <li><p><code><a href="https://rdrr.io/r/base/dim.html" class="external-link">dim()</a></code> - gives the dimensionality of the geometry (2 or 3)</p></li>
 <li><p>[<code>[</code>] and [<code>[[</code>] - extract elements from the vector</p></li>
 <li><p>[<code>[&lt;-</code>] and [<code>[[&lt;-</code>] - assigns elements into the vector. Since <code>NA</code> values
@@ -121,43 +123,49 @@ vector</p></li>
 hashable, the implementation of <code><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique()</a></code> and <code><a href="https://rdrr.io/r/base/duplicated.html" class="external-link">duplicated()</a></code> is not very
 efficient (except for points since they can be sorted).</p>
     </div>
+    <div id="see-also">
+    <h2>See also</h2>
+    <div class="dont-index"><p>Other Geometry methods: 
+<code><a href="parameter.html">parameter</a>()</code>,
+<code><a href="vertex.html">vertex</a>()</code></p></div>
+    </div>
 
     <div id="ref-examples">
     <h2>Examples</h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">4</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">4</span><span class="op">)</span><span class="op">)</span></span>
 <span class="r-in"><span class="va">p</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D points [4]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:5, y:4&gt;  &lt;x:2, y:10&gt; &lt;x:7, y:9&gt;  &lt;x:1, y:7&gt; </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:5, y:9&gt; &lt;x:2, y:6&gt; &lt;x:7, y:7&gt; &lt;x:3, y:2&gt;</span>
 <span class="r-in"><span class="va">p</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D points [1]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:2, y:10&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:2, y:6&gt;</span>
 <span class="r-in"><span class="va">p</span><span class="op">[</span><span class="fl">3</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fl">14</span>, <span class="fl">20</span><span class="op">)</span></span>
 <span class="r-in"><span class="va">p</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D points [4]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:5, y:4&gt;   &lt;x:2, y:10&gt;  &lt;x:14, y:20&gt; &lt;x:1, y:7&gt;  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:5, y:9&gt;   &lt;x:2, y:6&gt;   &lt;x:14, y:20&gt; &lt;x:3, y:2&gt;  </span>
 <span class="r-in"><span class="va">p2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">p</span>, <span class="va">p</span><span class="op">)</span></span>
 <span class="r-in"><span class="va">p2</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D points [8]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:5, y:4&gt;   &lt;x:2, y:10&gt;  &lt;x:14, y:20&gt; &lt;x:1, y:7&gt;   &lt;x:5, y:4&gt;  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [6] &lt;x:2, y:10&gt;  &lt;x:14, y:20&gt; &lt;x:1, y:7&gt;  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:5, y:9&gt;   &lt;x:2, y:6&gt;   &lt;x:14, y:20&gt; &lt;x:3, y:2&gt;   &lt;x:5, y:9&gt;  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [6] &lt;x:2, y:6&gt;   &lt;x:14, y:20&gt; &lt;x:3, y:2&gt;  </span>
 <span class="r-in"><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">p2</span><span class="op">)</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D points [4]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:5, y:4&gt;   &lt;x:2, y:10&gt;  &lt;x:14, y:20&gt; &lt;x:1, y:7&gt;  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:5, y:9&gt;   &lt;x:2, y:6&gt;   &lt;x:14, y:20&gt; &lt;x:3, y:2&gt;  </span>
 <span class="r-in"><span class="fu"><a href="https://rdrr.io/r/base/sort.html" class="external-link">sort</a></span><span class="op">(</span><span class="va">p</span><span class="op">)</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D points [4]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:1, y:7&gt;   &lt;x:2, y:10&gt;  &lt;x:5, y:4&gt;   &lt;x:14, y:20&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:2, y:6&gt;   &lt;x:3, y:2&gt;   &lt;x:5, y:9&gt;   &lt;x:14, y:20&gt;</span>
 <span class="r-in"><span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="va">p</span>, each <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D points [8]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:5, y:4&gt;   &lt;x:5, y:4&gt;   &lt;x:2, y:10&gt;  &lt;x:2, y:10&gt;  &lt;x:14, y:20&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [6] &lt;x:14, y:20&gt; &lt;x:1, y:7&gt;   &lt;x:1, y:7&gt;  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:5, y:9&gt;   &lt;x:5, y:9&gt;   &lt;x:2, y:6&gt;   &lt;x:2, y:6&gt;   &lt;x:14, y:20&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [6] &lt;x:14, y:20&gt; &lt;x:3, y:2&gt;   &lt;x:3, y:2&gt;  </span>
 <span class="r-in"><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">as.list</a></span><span class="op">(</span><span class="va">p</span><span class="op">)</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [[1]]</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D points [1]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:5, y:4&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:5, y:9&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [[2]]</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D points [1]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:2, y:10&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:2, y:6&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [[3]]</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D points [1]&gt;</span>
@@ -165,11 +173,11 @@ efficient (except for points since they can be sorted).</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [[4]]</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D points [1]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:1, y:7&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:3, y:2&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span class="fu"><a href="https://rdrr.io/r/base/transform.html" class="external-link">transform</a></span><span class="op">(</span><span class="va">p</span>, <span class="fu"><a href="affine_transformation.html">affine_rotate</a></span><span class="op">(</span><span class="va">pi</span><span class="op">/</span><span class="fl">3</span><span class="op">)</span><span class="op">)</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D points [4]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:-0.964, y:6.33&gt; &lt;x:-7.66, y:6.73&gt;  &lt;x:-10.3, y:22.1&gt;  &lt;x:-5.56, y:4.37&gt; </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:-5.29, y:8.83&gt; &lt;x:-4.2, y:4.73&gt;  &lt;x:-10.3, y:22.1&gt; &lt;x:-0.232, y:3.6&gt;</span>
 <span class="r-in"></span>
 </code></pre></div>
     </div>

@@ -87,6 +87,12 @@ orientation of the plane.</p>
     <h2>Value</h2>
     <p>A vector of geometries of the same class as <code>x</code></p>
     </div>
+    <div id="see-also">
+    <h2>See also</h2>
+    <div class="dont-index"><p>Other Projections: 
+<code><a href="map_to.html">map_to</a>()</code>,
+<code><a href="normal.html">normal</a>()</code></p></div>
+    </div>
 
     <div id="ref-examples">
     <h2>Examples</h2>
@@ -96,10 +102,8 @@ orientation of the plane.</p>
 <span class="r-in"></span>
 <span class="r-in"><span class="fu">project</span><span class="op">(</span><span class="va">s</span>, <span class="fu"><a href="line.html">line</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">1</span>, <span class="op">-</span><span class="fl">6</span><span class="op">)</span><span class="op">)</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D segments [4]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] [&lt;x:-10.7, y:38.1&gt;, &lt;x:5.7, y:-11.1&gt;] </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2] [&lt;x:-0.1, y:6.3&gt;, &lt;x:-15.5, y:52.5&gt;]  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3] [&lt;x:-15.1, y:51.3&gt;, &lt;x:-21.2, y:69.6&gt;]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [4] [&lt;x:-15.5, y:52.5&gt;, &lt;x:1, y:3&gt;]       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] [&lt;x:-2.5, y:13.5&gt;, &lt;x:-17.1, y:57.3&gt;] [&lt;x:-6, y:24&gt;, &lt;x:10.7, y:-26.1&gt;]    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3] [&lt;x:-22.5, y:73.5&gt;, &lt;x:2.6, y:-1.8&gt;]  [&lt;x:8.6, y:-19.8&gt;, &lt;x:4, y:-6&gt;]      </span>
 <span class="r-in"></span>
 <span class="r-in"><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="line.html">line</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">1</span>, <span class="op">-</span><span class="fl">6</span><span class="op">)</span>, xlim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">50</span>, <span class="fl">100</span><span class="op">)</span>, ylim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">50</span>, <span class="fl">100</span><span class="op">)</span><span class="op">)</span></span>
 <span class="r-in"><span class="fu"><a href="euclid_plot.html">euclid_plot</a></span><span class="op">(</span><span class="va">s</span>, col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"firebrick"</span>, <span class="st">"goldenrod"</span>, <span class="st">"steelblue"</span>, <span class="st">"forestgreen"</span><span class="op">)</span><span class="op">)</span></span>

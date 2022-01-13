@@ -164,7 +164,7 @@
 <code class="sourceCode R"><span class="fu"><a href="../reference/parameter.html">parameter</a></span><span class="op">(</span><span class="va">tri</span>, <span class="st">'x'</span><span class="op">)</span>
 <span class="co">#&gt; &lt;exact numerics [3]&gt;</span>
 <span class="co">#&gt; [1] 3 6 2</span></code></pre></div>
-<p>This doesn’t look like a standard R vector. It isn’t! The output is an exact numeric, which is a new type of numeric vector introduced with euclid. The reason for the inclusion of this is that floating points can cause all types of issues with compounding impressions. Normally this is not an issue in programming (until it is), but in computational geometry it is. Imagine creating a plane based on three points in 3D space, only to find that one of the points doesn’t lie on the plane… not fun!</p>
+<p>This doesn’t look like a standard R vector. It isn’t! The output is an exact numeric, which is a new type of numeric vector introduced with euclid. The reason for the inclusion of this is that floating points can cause all types of issues with compounding imprecision. Normally this is not an issue in programming (until it is), but in computational geometry it is an absolute nightmare to deal with. Imagine creating a plane based on three points in 3D space, only to find that one of the points doesn’t lie on that plane… not fun!</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span class="co"># Floating point issues at play</span>
 <span class="va">a</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">12</span>, <span class="fl">10</span>, <span class="fl">2</span><span class="op">)</span> <span class="op">/</span> <span class="fl">10</span>
@@ -176,7 +176,7 @@
 <span class="va">b</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span> <span class="op">-</span> <span class="va">b</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span> <span class="op">==</span> <span class="va">b</span><span class="op">[</span><span class="fl">3</span><span class="op">]</span>
 <span class="co">#&gt; [1] TRUE</span></code></pre></div>
 <p>As you can see, you can perform arithmetic on exact numerics in the way you are used to, and great care has been put in making them behave just like numeric vectors. There are limits, however, since some math operations cannot be performed while ensuring exactness, e.g. <code><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">sqrt()</a></code> (This is also why the radius of circles are given as the squared radius). If this is needed it is necessary to convert to standard numerics, but be aware that any exactness has been lost at that point.</p>
-<p>Everything in euclid is based on exact numbers and thus doesn’t exhibit any issues related to floating point numbers, as long as you don’t convert back and forth between euclid and R types. In the case exact results are not possible, euclid will sometimes provide a function prefixed with <code>approx_*</code> that returns standard numerics (e.g. <code><a href="../reference/geometry_measures.html">approx_area()</a></code>).</p>
+<p>Everything in euclid is based on exact numbers and thus doesn’t exhibit any issues related to floating point numbers, as long as you don’t convert back and forth between euclid and R types. In the case exact results are not possible, euclid will sometimes provide a function prefixed with <code>approx_*</code> that returns standard numerics (e.g. <code><a href="../reference/geometry_measures.html">approx_area()</a></code>). Approx in this sense shouldn’t mean that it is only calculating an approximation, but simply that the answer cannot be given exact, i.e. the result of <code><a href="../reference/geometry_measures.html">approx_area()</a></code> is true down to the precision of the numeric type (2.22044610^{-16}).</p>
 </div>
 <div class="section level2">
 <h2 id="working-with-geometries">Working with geometries<a class="anchor" aria-label="anchor" href="#working-with-geometries"></a>
@@ -311,7 +311,7 @@
 <div class="section level2">
 <h2 id="all-the-rest">All the rest<a class="anchor" aria-label="anchor" href="#all-the-rest"></a>
 </h2>
-<p>There are more things we haven’t discussed, as some of it are specific to certain geometries, such as querying whether a direction lies between two other directions, or adding vectors together, or sorting point, or interpolating between geometries, or… you get the idea. Please consult the thorough documentation to dive deeper into the possibilities of euclid</p>
+<p>There are more things we haven’t discussed, as some of it are specific to certain geometries, such as querying whether a direction lies between two other directions, or adding vectors together, or sorting point, or interpolating between geometries, or getting bounding boxes, or… you get the idea. Please consult the thorough documentation to dive deeper into the possibilities of euclid</p>
 </div>
   </div>
 

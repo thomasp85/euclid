@@ -82,6 +82,12 @@ that the value of <code>mat[i, j]</code> corresponds to the distance between <co
     <p>A <code>euclid_exact_numeric</code> vector for <code>distance_squared()</code> and a
 numeric matrix for <code>distance_matrix()</code></p>
     </div>
+    <div id="see-also">
+    <h2>See also</h2>
+    <div class="dont-index"><p>Other Measures: 
+<code><a href="approx_angle.html">approx_angle</a>()</code>,
+<code><a href="geometry_measures.html">geometry_measures</a></code></p></div>
+    </div>
 
     <div id="ref-examples">
     <h2>Examples</h2>
@@ -93,16 +99,16 @@ numeric matrix for <code>distance_matrix()</code></p>
 <span class="r-in"><span class="co"># Pairwise exact distance</span></span>
 <span class="r-in"><span class="fu">distance_squared</span><span class="op">(</span><span class="va">l</span>, <span class="va">r</span><span class="op">)</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;exact numerics [5]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 275.015993   1.530075 804.905890  28.645471  70.951116</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1]  817.36926  305.86743   49.73382 3450.47128  129.60459</span>
 <span class="r-in"></span>
 <span class="r-in"><span class="co"># All distances</span></span>
 <span class="r-in"><span class="fu">approx_distance_matrix</span><span class="op">(</span><span class="va">l</span>, <span class="va">r</span><span class="op">)</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           [,1]      [,2]      [,3]      [,4]      [,5]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] 16.583606 41.953701 68.547368 86.369324 56.661517</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2,] 24.374806  1.236962  8.999194  2.710342 14.437436</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] 17.769227  9.733685 28.370863 39.331910  5.972366</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [4,]  9.220306  4.842843 33.052593  5.352146 48.938896</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [5,] 29.893666  4.634364 12.326732 12.196585  8.423249</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          [,1]      [,2]      [,3]     [,4]      [,5]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] 28.58967 45.221360 29.636183  8.59046 43.796695</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2,] 34.15255 17.489066 48.260429 33.65818  4.881363</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] 19.34672 14.758211  7.052221 39.37752 16.671874</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [4,] 18.29615 20.579345 16.860223 58.74071  2.819346</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [5,] 28.27396  7.959155 26.388822 23.81777 11.384401</span>
 <span class="r-in"></span>
 </code></pre></div>
     </div>

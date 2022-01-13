@@ -96,13 +96,19 @@ before use.</p>
     <p>Exact numeric only have one form of non-finite value: <code>NA</code>. Any other
 non-finite value will be converted to that.</p>
     </div>
+    <div id="see-also">
+    <h2>See also</h2>
+    <div class="dont-index"><p>Other non-geometry vectors: 
+<code><a href="affine_transformation.html">affine_transformation</a></code>,
+<code><a href="bbox.html">bbox</a>()</code></p></div>
+    </div>
 
     <div id="ref-examples">
     <h2>Examples</h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span class="co"># Standard use</span></span>
 <span class="r-in"><span class="fu">exact_numeric</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span><span class="op">)</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;exact numerics [5]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.3445546 0.6698577 0.2704215 0.7639284 0.5553766</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.8850323 0.9094189 0.6195352 0.4342458 0.8658997</span>
 <span class="r-in"></span>
 <span class="r-in"><span class="co"># Non-finite numbers are all converted to NA</span></span>
 <span class="r-in"><span class="fu">exact_numeric</span><span class="op">(</span><span class="cn">NaN</span><span class="op">)</span></span>

@@ -88,14 +88,34 @@ exists in 3 dimensions.</p>
 <p><strong>3 dimensional tetrahedrons</strong></p><ul><li><p>Providing four points will construct tetrahedrons in the order the points
 are given.</p></li>
 </ul></div>
+    <div id="see-also">
+    <h2>See also</h2>
+    <div class="dont-index"><p>Other Geometries: 
+<code><a href="circle.html">circle</a>()</code>,
+<code><a href="direction.html">direction</a>()</code>,
+<code><a href="iso_cube.html">iso_cube</a>()</code>,
+<code><a href="iso_rect.html">iso_rect</a>()</code>,
+<code><a href="line.html">line</a>()</code>,
+<code><a href="plane.html">plane</a>()</code>,
+<code><a href="point.html">point</a>()</code>,
+<code><a href="ray.html">ray</a>()</code>,
+<code><a href="segment.html">segment</a>()</code>,
+<code><a href="sphere.html">sphere</a>()</code>,
+<code><a href="triangle.html">triangle</a>()</code>,
+<code><a href="vec.html">vec</a>()</code>,
+<code><a href="weighted_point.html">weighted_point</a>()</code></p>
+<p>Other Volumes: 
+<code><a href="iso_cube.html">iso_cube</a>()</code>,
+<code><a href="sphere.html">sphere</a>()</code></p></div>
+    </div>
 
     <div id="ref-examples">
     <h2>Examples</h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">8</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">8</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">8</span><span class="op">)</span><span class="op">)</span></span>
 <span class="r-in"><span class="fu">tetrahedron</span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span>, <span class="va">p</span><span class="op">[</span><span class="fl">3</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span>, <span class="va">p</span><span class="op">[</span><span class="fl">5</span><span class="op">:</span><span class="fl">6</span><span class="op">]</span>, <span class="va">p</span><span class="op">[</span><span class="fl">7</span><span class="op">:</span><span class="fl">8</span><span class="op">]</span><span class="op">)</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;3D euclid_tetrahedrons [2]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] [&lt;x:3, y:1, z:7&gt;, &lt;x:1, y:7, z:5&gt;, &lt;x:7, y:6, z:4&gt;, &lt;x:2, y:8, z:1&gt;]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2] [&lt;x:6, y:3, z:8&gt;, &lt;x:4, y:2, z:2&gt;, &lt;x:5, y:4, z:3&gt;, &lt;x:8, y:5, z:6&gt;]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] [&lt;x:2, y:5, z:5&gt;, &lt;x:7, y:6, z:1&gt;, &lt;x:4, y:8, z:4&gt;, &lt;x:8, y:1, z:7&gt;]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2] [&lt;x:1, y:2, z:8&gt;, &lt;x:3, y:7, z:6&gt;, &lt;x:6, y:4, z:2&gt;, &lt;x:5, y:3, z:3&gt;]</span>
 <span class="r-in"></span>
 </code></pre></div>
     </div>
