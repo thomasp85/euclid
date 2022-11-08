@@ -57,17 +57,20 @@ for a list of conditions that are considered degenerate.</p>
     </div>
 
     <div id="ref-usage">
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="fu">is_degenerate</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">is_degenerate</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div id="arguments">
     <h2>Arguments</h2>
     <dl><dt>x</dt>
 <dd><p>A geometry vector</p></dd>
+
 </dl></div>
     <div id="value">
     <h2>Value</h2>
-    <p>A logical vector</p>
+    
+
+<p>A logical vector</p>
     </div>
     <div id="details">
     <h2>Details</h2>
@@ -98,16 +101,16 @@ for a list of conditions that are considered degenerate.</p>
 
     <div id="ref-examples">
     <h2>Examples</h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span class="co"># A line without direction</span></span>
-<span class="r-in"><span class="va">l</span> <span class="op">&lt;-</span> <span class="fu"><a href="line.html">line</a></span><span class="op">(</span><span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">5</span><span class="op">)</span>, <span class="fu"><a href="vec.html">vec</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0</span><span class="op">)</span><span class="op">)</span></span>
-<span class="r-in"><span class="fu">is_degenerate</span><span class="op">(</span><span class="va">l</span><span class="op">)</span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># A line without direction</span></span></span>
+<span class="r-in"><span><span class="va">l</span> <span class="op">&lt;-</span> <span class="fu"><a href="line.html">line</a></span><span class="op">(</span><span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">5</span><span class="op">)</span>, <span class="fu"><a href="vec.html">vec</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">is_degenerate</span><span class="op">(</span><span class="va">l</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>
-<span class="r-in"></span>
-<span class="r-in"><span class="co"># A circle without radius</span></span>
-<span class="r-in"><span class="va">circ</span> <span class="op">&lt;-</span> <span class="fu"><a href="circle.html">circle</a></span><span class="op">(</span><span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fl">3</span>, <span class="op">-</span><span class="fl">1</span><span class="op">)</span>, <span class="fl">0</span><span class="op">)</span></span>
-<span class="r-in"><span class="fu">is_degenerate</span><span class="op">(</span><span class="va">circ</span><span class="op">)</span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># A circle without radius</span></span></span>
+<span class="r-in"><span><span class="va">circ</span> <span class="op">&lt;-</span> <span class="fu"><a href="circle.html">circle</a></span><span class="op">(</span><span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fl">3</span>, <span class="op">-</span><span class="fl">1</span><span class="op">)</span>, <span class="fl">0</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">is_degenerate</span><span class="op">(</span><span class="va">circ</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>
-<span class="r-in"></span>
+<span class="r-in"><span></span></span>
 </code></pre></div>
     </div>
   </div>
@@ -122,7 +125,7 @@ for a list of conditions that are considered degenerate.</p>
 </div>
 
 <div class="pkgdown">
-  <p></p><p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.0.1.</p>
+  <p></p><p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.0.6.</p>
 </div>
 
       </footer></div>

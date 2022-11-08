@@ -65,19 +65,31 @@ circle of the same radius irrespective of the supporting plane of the circle.</p
     </div>
 
     <div id="ref-usage">
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="fu">map_to</span><span class="op">(</span><span class="va">x</span>, <span class="va">target</span><span class="op">)</span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">map_to</span><span class="op">(</span><span class="va">x</span>, <span class="va">target</span>, <span class="va">...</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S3 method for euclid_geometry</span></span>
+<span><span class="fu">map_to</span><span class="op">(</span><span class="va">x</span>, <span class="va">target</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div id="arguments">
     <h2>Arguments</h2>
     <dl><dt>x</dt>
 <dd><p>A vector of geometries to project or map</p></dd>
+
+
 <dt>target</dt>
 <dd><p>A vector of planes</p></dd>
+
+
+<dt>...</dt>
+<dd><p>Arguments passed on to methods</p></dd>
+
 </dl></div>
     <div id="value">
     <h2>Value</h2>
-    <p>A vector of geometries in 2 dimensions</p>
+    
+
+<p>A vector of geometries in 2 dimensions</p>
     </div>
     <div id="see-also">
     <h2>See also</h2>
@@ -88,16 +100,16 @@ circle of the same radius irrespective of the supporting plane of the circle.</p
 
     <div id="ref-examples">
     <h2>Examples</h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span class="co"># Map a 3D point cloud to a plane defined by three random points</span></span>
-<span class="r-in"><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">10</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">10</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">10</span><span class="op">)</span><span class="op">)</span></span>
-<span class="r-in"><span class="va">support</span> <span class="op">&lt;-</span> <span class="va">p</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">3</span><span class="op">)</span><span class="op">]</span></span>
-<span class="r-in"><span class="fu">map_to</span><span class="op">(</span><span class="va">p</span>, <span class="fu"><a href="plane.html">plane</a></span><span class="op">(</span><span class="va">support</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, <span class="va">support</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span>, <span class="va">support</span><span class="op">[</span><span class="fl">3</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># Map a 3D point cloud to a plane defined by three random points</span></span></span>
+<span class="r-in"><span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">10</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">10</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">10</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">support</span> <span class="op">&lt;-</span> <span class="va">p</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">3</span><span class="op">)</span><span class="op">]</span></span></span>
+<span class="r-in"><span><span class="fu">map_to</span><span class="op">(</span><span class="va">p</span>, <span class="fu"><a href="plane.html">plane</a></span><span class="op">(</span><span class="va">support</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, <span class="va">support</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span>, <span class="va">support</span><span class="op">[</span><span class="fl">3</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D points [10]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] &lt;x:0.0413, y:0.00134&gt;  &lt;x:0.11, y:0.000257&gt;   &lt;x:0.0744, y:0.000922&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [4] &lt;x:0.0941, y:0.000916&gt; &lt;x:0.105, y:0.00102&gt;   &lt;x:0.0107, y:0.000421&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [7] &lt;x:0.106, y:0.00126&gt;   &lt;x:0.146, y:0.00014&gt;   &lt;x:0.0724, y:0.000587&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [10] &lt;x:0.0228, y:0.000737&gt;</span>
-<span class="r-in"></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] &lt;x:-0.23, y:0.00492&gt;   &lt;x:0.0338, y:0.00533&gt;  &lt;x:-0.0369, y:0.00615&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [4] &lt;x:-0.229, y:0.00252&gt;  &lt;x:-0.177, y:0.00425&gt;  &lt;x:-0.21, y:0.0031&gt;   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [7] &lt;x:-0.0185, y:0.00308&gt; &lt;x:-0.178, y:0.00258&gt;  &lt;x:-0.088, y:0.00171&gt; </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [10] &lt;x:-0.106, y:0.00113&gt; </span>
+<span class="r-in"><span></span></span>
 </code></pre></div>
     </div>
   </div>
@@ -112,7 +124,7 @@ circle of the same radius irrespective of the supporting plane of the circle.</p
 </div>
 
 <div class="pkgdown">
-  <p></p><p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.0.1.</p>
+  <p></p><p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.0.6.</p>
 </div>
 
       </footer></div>

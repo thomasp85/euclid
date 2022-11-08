@@ -61,25 +61,32 @@ magnitude is defined as the distance from the origin to the point.</p>
     </div>
 
     <div id="ref-usage">
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="fu">vec</span><span class="op">(</span><span class="va">...</span>, default_dim <span class="op">=</span> <span class="fl">2</span><span class="op">)</span>
-
-<span class="fu">is_vec</span><span class="op">(</span><span class="va">x</span><span class="op">)</span>
-
-<span class="fu">as_vec</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">vec</span><span class="op">(</span><span class="va">...</span>, default_dim <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">is_vec</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">as_vec</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div id="arguments">
     <h2>Arguments</h2>
     <dl><dt>...</dt>
 <dd><p>Various input. See the Constructor section.</p></dd>
+
+
 <dt>default_dim</dt>
 <dd><p>The dimensionality when constructing an empty vector</p></dd>
+
+
 <dt>x</dt>
 <dd><p>A vector of vectors or an object to convert to it</p></dd>
+
 </dl></div>
     <div id="value">
     <h2>Value</h2>
-    <p>An <code>euclid_vector</code> vector</p>
+    
+
+<p>An <code>euclid_vector</code> vector</p>
     </div>
     <div id="constructors">
     <h2>Constructors</h2>
@@ -120,57 +127,57 @@ the ray</p></li>
 
     <div id="ref-examples">
     <h2>Examples</h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"></span>
-<span class="r-in"><span class="co"># Create vectors from points:</span></span>
-<span class="r-in"><span class="va">v1</span> <span class="op">&lt;-</span> <span class="fu">vec</span><span class="op">(</span>x <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">5</span>, y <span class="op">=</span> <span class="fl">4</span><span class="op">:</span><span class="fl">8</span><span class="op">)</span></span>
-<span class="r-in"></span>
-<span class="r-in"><span class="co"># Vectors can be added and subtracted</span></span>
-<span class="r-in"><span class="va">v1</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span> <span class="op">+</span> <span class="va">v1</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Create vectors from points:</span></span></span>
+<span class="r-in"><span><span class="va">v1</span> <span class="op">&lt;-</span> <span class="fu">vec</span><span class="op">(</span>x <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">5</span>, y <span class="op">=</span> <span class="fl">4</span><span class="op">:</span><span class="fl">8</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Vectors can be added and subtracted</span></span></span>
+<span class="r-in"><span><span class="va">v1</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span> <span class="op">+</span> <span class="va">v1</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D vectors [1]&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:3, y:9&gt;</span>
-<span class="r-in"></span>
-<span class="r-in"><span class="va">v1</span><span class="op">[</span><span class="fl">5</span><span class="op">]</span> <span class="op">-</span> <span class="va">v1</span><span class="op">[</span><span class="fl">3</span><span class="op">]</span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="va">v1</span><span class="op">[</span><span class="fl">5</span><span class="op">]</span> <span class="op">-</span> <span class="va">v1</span><span class="op">[</span><span class="fl">3</span><span class="op">]</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D vectors [1]&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:2, y:2&gt;</span>
-<span class="r-in"></span>
-<span class="r-in"><span class="co"># You can invert a vector by taking its negative</span></span>
-<span class="r-in"><span class="op">-</span><span class="va">v1</span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># You can invert a vector by taking its negative</span></span></span>
+<span class="r-in"><span><span class="op">-</span><span class="va">v1</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D vectors [5]&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:-1, y:-4&gt; &lt;x:-2, y:-5&gt; &lt;x:-3, y:-6&gt; &lt;x:-4, y:-7&gt; &lt;x:-5, y:-8&gt;</span>
-<span class="r-in"></span>
-<span class="r-in"><span class="co"># As vectors can be added you can also use sum() and cumsum()</span></span>
-<span class="r-in"><span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">v1</span><span class="op">)</span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># As vectors can be added you can also use sum() and cumsum()</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">v1</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D vectors [1]&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:15, y:30&gt;</span>
-<span class="r-in"><span class="fu"><a href="https://rdrr.io/r/base/cumsum.html" class="external-link">cumsum</a></span><span class="op">(</span><span class="va">v1</span><span class="op">)</span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/cumsum.html" class="external-link">cumsum</a></span><span class="op">(</span><span class="va">v1</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D vectors [5]&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:1, y:4&gt;   &lt;x:3, y:9&gt;   &lt;x:6, y:15&gt;  &lt;x:10, y:22&gt; &lt;x:15, y:30&gt;</span>
-<span class="r-in"></span>
-<span class="r-in"><span class="co"># Multiplying and dividing a vector by a numeric changes its magnitude</span></span>
-<span class="r-in"><span class="va">v1</span> <span class="op">*</span> <span class="fl">10</span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Multiplying and dividing a vector by a numeric changes its magnitude</span></span></span>
+<span class="r-in"><span><span class="va">v1</span> <span class="op">*</span> <span class="fl">10</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D vectors [5]&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:10, y:40&gt; &lt;x:20, y:50&gt; &lt;x:30, y:60&gt; &lt;x:40, y:70&gt; &lt;x:50, y:80&gt;</span>
-<span class="r-in"><span class="va">v1</span> <span class="op">/</span> <span class="fl">2.5</span></span>
+<span class="r-in"><span><span class="va">v1</span> <span class="op">/</span> <span class="fl">2.5</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D vectors [5]&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:0.4, y:1.6&gt; &lt;x:0.8, y:2&gt;   &lt;x:1.2, y:2.4&gt; &lt;x:1.6, y:2.8&gt; &lt;x:2, y:3.2&gt;  </span>
-<span class="r-in"></span>
-<span class="r-in"><span class="co"># Multiplying two vectors gives the inner product of the two</span></span>
-<span class="r-in"><span class="va">v1</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span> <span class="op">*</span> <span class="va">v1</span><span class="op">[</span><span class="fl">3</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Multiplying two vectors gives the inner product of the two</span></span></span>
+<span class="r-in"><span><span class="va">v1</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span> <span class="op">*</span> <span class="va">v1</span><span class="op">[</span><span class="fl">3</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;exact numerics [2]&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 27 43</span>
-<span class="r-in"></span>
-<span class="r-in"><span class="co"># Vectors can be converted to points, directions and transformation matrices</span></span>
-<span class="r-in"><span class="fu"><a href="point.html">as_point</a></span><span class="op">(</span><span class="va">v1</span><span class="op">)</span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Vectors can be converted to points, directions and transformation matrices</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="point.html">as_point</a></span><span class="op">(</span><span class="va">v1</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D points [5]&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:1, y:4&gt; &lt;x:2, y:5&gt; &lt;x:3, y:6&gt; &lt;x:4, y:7&gt; &lt;x:5, y:8&gt;</span>
-<span class="r-in"><span class="fu"><a href="direction.html">as_direction</a></span><span class="op">(</span><span class="va">v1</span><span class="op">)</span></span>
+<span class="r-in"><span><span class="fu"><a href="direction.html">as_direction</a></span><span class="op">(</span><span class="va">v1</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D directions [5]&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;dx:1, dy:4&gt; &lt;dx:2, dy:5&gt; &lt;dx:3, dy:6&gt; &lt;dx:4, dy:7&gt; &lt;dx:5, dy:8&gt;</span>
-<span class="r-in"><span class="fu"><a href="affine_transformation.html">as_affine_transformation</a></span><span class="op">(</span><span class="va">v1</span><span class="op">)</span></span>
+<span class="r-in"><span><span class="fu"><a href="affine_transformation.html">as_affine_transformation</a></span><span class="op">(</span><span class="va">v1</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D affine transformation matrices [5]&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] [&lt;1, 0, 1&gt;/&lt;0, 1, 4&gt;] [&lt;1, 0, 2&gt;/&lt;0, 1, 5&gt;] [&lt;1, 0, 3&gt;/&lt;0, 1, 6&gt;]</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [4] [&lt;1, 0, 4&gt;/&lt;0, 1, 7&gt;] [&lt;1, 0, 5&gt;/&lt;0, 1, 8&gt;]</span>
-<span class="r-in"></span>
+<span class="r-in"><span></span></span>
 </code></pre></div>
     </div>
   </div>
@@ -185,7 +192,7 @@ the ray</p></li>
 </div>
 
 <div class="pkgdown">
-  <p></p><p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.0.1.</p>
+  <p></p><p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.0.6.</p>
 </div>
 
       </footer></div>

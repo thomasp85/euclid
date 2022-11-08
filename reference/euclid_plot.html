@@ -67,36 +67,38 @@ can be rendered with <code><a href="https://rdrr.io/r/grid/grid.draw.html" class
     </div>
 
     <div id="ref-usage">
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="fu">euclid_plot</span><span class="op">(</span><span class="va">x</span>, <span class="va">...</span>, mapping_plane <span class="op">=</span> <span class="st">"z"</span><span class="op">)</span>
-
-<span class="fu">euclid_grob</span><span class="op">(</span>
-  <span class="va">x</span>,
-  <span class="va">...</span>,
-  unit <span class="op">=</span> <span class="st">"native"</span>,
-  name <span class="op">=</span> <span class="cn">NULL</span>,
-  gp <span class="op">=</span> <span class="fu">gpar</span><span class="op">(</span><span class="op">)</span>,
-  vp <span class="op">=</span> <span class="cn">NULL</span>,
-  mapping_plane <span class="op">=</span> <span class="st">"z"</span>
-<span class="op">)</span>
-
-<span class="co"># S3 method for euclid_geometry</span>
-<span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span>
-  <span class="va">x</span>,
-  <span class="va">y</span>,
-  xlim <span class="op">=</span> <span class="cn">NULL</span>,
-  ylim <span class="op">=</span> <span class="cn">NULL</span>,
-  mapping_plane <span class="op">=</span> <span class="st">"z"</span>,
-  add <span class="op">=</span> <span class="cn">FALSE</span>,
-  axes <span class="op">=</span> <span class="cn">TRUE</span>,
-  frame.plot <span class="op">=</span> <span class="va">axes</span>,
-  <span class="va">...</span>
-<span class="op">)</span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">euclid_plot</span><span class="op">(</span><span class="va">x</span>, <span class="va">...</span>, mapping_plane <span class="op">=</span> <span class="st">"z"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">euclid_grob</span><span class="op">(</span></span>
+<span>  <span class="va">x</span>,</span>
+<span>  <span class="va">...</span>,</span>
+<span>  unit <span class="op">=</span> <span class="st">"native"</span>,</span>
+<span>  name <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  gp <span class="op">=</span> <span class="fu">gpar</span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  vp <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  mapping_plane <span class="op">=</span> <span class="st">"z"</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S3 method for euclid_geometry</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span></span>
+<span>  <span class="va">x</span>,</span>
+<span>  <span class="va">y</span>,</span>
+<span>  xlim <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  ylim <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  mapping_plane <span class="op">=</span> <span class="st">"z"</span>,</span>
+<span>  add <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  axes <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  frame.plot <span class="op">=</span> <span class="va">axes</span>,</span>
+<span>  <span class="va">...</span></span>
+<span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div id="arguments">
     <h2>Arguments</h2>
     <dl><dt>x</dt>
 <dd><p>A geometry vector</p></dd>
+
+
 <dt>...</dt>
 <dd><p>Arguments passed along to the specific drawing method.</p><ul><li><p>points (and weighted points) use <code><a href="https://rdrr.io/r/graphics/points.html" class="external-link">points()</a></code> and
 <code><a href="https://rdrr.io/r/grid/grid.points.html" class="external-link">pointsGrob()</a></code></p></li>
@@ -111,52 +113,77 @@ can be rendered with <code><a href="https://rdrr.io/r/grid/grid.draw.html" class
 <li><p>triangles use <a href="https://rdrr.io/r/graphics/polygon.html" class="external-link">polygon()</a> and
 <code><a href="https://rdrr.io/r/grid/grid.polygon.html" class="external-link">polygonGrob()</a></code></p></li>
 </ul></dd>
+
+
 <dt>mapping_plane</dt>
 <dd><p>either <code>"x"</code>, <code>"y"</code>, <code>"z"</code>, or a scalar plane geometry</p></dd>
+
+
 <dt>unit</dt>
 <dd><p>The <a href="https://rdrr.io/r/grid/unit.html" class="external-link">unit</a> the values in the geometry corresponds to.</p></dd>
+
+
 <dt>name</dt>
 <dd><p>The name of the created grob</p></dd>
+
+
 <dt>gp</dt>
 <dd><p>A <a href="https://rdrr.io/r/grid/gpar.html" class="external-link">gpar</a> object giving the graphical parameters to use
 for rendering</p></dd>
+
+
 <dt>vp</dt>
 <dd><p>A <a href="https://rdrr.io/r/grid/viewport.html" class="external-link">viewport</a> or <code>NULL</code></p></dd>
+
+
 <dt>y</dt>
 <dd><p>ignored</p></dd>
+
+
 <dt>xlim, ylim</dt>
 <dd><p>Limits of the plot scale. If not given they will be
 calculated from the bounding box of the input</p></dd>
+
+
 <dt>add</dt>
 <dd><p>Should a new plot be created or should the rendering be added to
 the existing plot?</p></dd>
+
+
 <dt>axes</dt>
 <dd><p>Should axes be drawn?</p></dd>
+
+
 <dt>frame.plot</dt>
 <dd><p>Should a box be drawn around the plotting region?</p></dd>
+
 </dl></div>
     <div id="value">
     <h2>Value</h2>
-    <p><code>euclid_plot</code> is called for its side effects, <code>euclid_grob</code> returns a
+    
+
+<p><code>euclid_plot</code> is called for its side effects, <code>euclid_grob</code> returns a
 <a href="https://rdrr.io/r/grid/grid-defunct.html" class="external-link">grob</a></p>
+
+
     </div>
 
     <div id="ref-examples">
     <h2>Examples</h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span class="co"># Example visualisation of radical points and lines</span></span>
-<span class="r-in"><span class="va">c1</span> <span class="op">&lt;-</span> <span class="fu"><a href="circle.html">circle</a></span><span class="op">(</span><span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">6</span><span class="op">)</span>, <span class="fl">12</span><span class="op">)</span></span>
-<span class="r-in"><span class="va">c2</span> <span class="op">&lt;-</span> <span class="fu"><a href="circle.html">circle</a></span><span class="op">(</span><span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="op">-</span><span class="fl">5</span>, <span class="fl">0</span><span class="op">)</span>, <span class="fl">3</span><span class="op">)</span></span>
-<span class="r-in"><span class="va">c3</span> <span class="op">&lt;-</span> <span class="fu"><a href="circle.html">circle</a></span><span class="op">(</span><span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="op">-</span><span class="fl">3</span>, <span class="fl">7</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span></span>
-<span class="r-in"></span>
-<span class="r-in"><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">c1</span>, <span class="va">c2</span>, <span class="va">c3</span><span class="op">)</span>, bg <span class="op">=</span> <span class="st">"grey"</span>, fg <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span></span>
-<span class="r-in"><span class="fu">euclid_plot</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span class="r-in">  <span class="fu"><a href="radical.html">radical</a></span><span class="op">(</span><span class="va">c1</span>, <span class="va">c2</span><span class="op">)</span>,</span>
-<span class="r-in">  <span class="fu"><a href="radical.html">radical</a></span><span class="op">(</span><span class="va">c2</span>, <span class="va">c3</span><span class="op">)</span>,</span>
-<span class="r-in">  <span class="fu"><a href="radical.html">radical</a></span><span class="op">(</span><span class="va">c1</span>, <span class="va">c3</span><span class="op">)</span></span>
-<span class="r-in"><span class="op">)</span>, col <span class="op">=</span> <span class="st">"firebrick"</span><span class="op">)</span></span>
-<span class="r-in"><span class="fu">euclid_plot</span><span class="op">(</span><span class="fu"><a href="radical.html">radical</a></span><span class="op">(</span><span class="va">c1</span>, <span class="va">c2</span>, <span class="va">c3</span><span class="op">)</span>, pch <span class="op">=</span> <span class="fl">16</span>, cex <span class="op">=</span> <span class="fl">2</span>, col <span class="op">=</span> <span class="st">"steelblue"</span><span class="op">)</span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># Example visualisation of radical points and lines</span></span></span>
+<span class="r-in"><span><span class="va">c1</span> <span class="op">&lt;-</span> <span class="fu"><a href="circle.html">circle</a></span><span class="op">(</span><span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">6</span><span class="op">)</span>, <span class="fl">12</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">c2</span> <span class="op">&lt;-</span> <span class="fu"><a href="circle.html">circle</a></span><span class="op">(</span><span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="op">-</span><span class="fl">5</span>, <span class="fl">0</span><span class="op">)</span>, <span class="fl">3</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">c3</span> <span class="op">&lt;-</span> <span class="fu"><a href="circle.html">circle</a></span><span class="op">(</span><span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="op">-</span><span class="fl">3</span>, <span class="fl">7</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">c1</span>, <span class="va">c2</span>, <span class="va">c3</span><span class="op">)</span>, bg <span class="op">=</span> <span class="st">"grey"</span>, fg <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">euclid_plot</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="radical.html">radical</a></span><span class="op">(</span><span class="va">c1</span>, <span class="va">c2</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  <span class="fu"><a href="radical.html">radical</a></span><span class="op">(</span><span class="va">c2</span>, <span class="va">c3</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  <span class="fu"><a href="radical.html">radical</a></span><span class="op">(</span><span class="va">c1</span>, <span class="va">c3</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="op">)</span>, col <span class="op">=</span> <span class="st">"firebrick"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">euclid_plot</span><span class="op">(</span><span class="fu"><a href="radical.html">radical</a></span><span class="op">(</span><span class="va">c1</span>, <span class="va">c2</span>, <span class="va">c3</span><span class="op">)</span>, pch <span class="op">=</span> <span class="fl">16</span>, cex <span class="op">=</span> <span class="fl">2</span>, col <span class="op">=</span> <span class="st">"steelblue"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="euclid_plot-1.png" alt="" width="700" height="433"></span>
-<span class="r-in"></span>
+<span class="r-in"><span></span></span>
 </code></pre></div>
     </div>
   </div>
@@ -171,7 +198,7 @@ the existing plot?</p></dd>
 </div>
 
 <div class="pkgdown">
-  <p></p><p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.0.1.</p>
+  <p></p><p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.0.6.</p>
 </div>
 
       </footer></div>

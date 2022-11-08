@@ -93,88 +93,116 @@
 </h2>
 <p>At the heart of euclid is a range of new atomic vector types that describe geometric primitives. These primitives are e.g. segments, points, triangles, planes, circles, etc. Some of these exists in variants for both 2D and 3D space, while others are confined to either of these (e.g. a plane is only defined in 3D space). The geometries can be created through their constructors or by coercing one geometry to another. To create a point, you can supply its <code>x</code> and <code>y</code> coordinates:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://r-euclid.com">euclid</a></span><span class="op">)</span>
-<span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/point.html">point</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">3</span>, <span class="fl">7</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span>
-<span class="va">p</span>
-<span class="co">#&gt; &lt;2D points [3]&gt;</span>
-<span class="co">#&gt; [1] &lt;x:5, y:2&gt; &lt;x:3, y:2&gt; &lt;x:7, y:2&gt;</span></code></pre></div>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://r-euclid.com">euclid</a></span><span class="op">)</span></span>
+<span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/point.html">point</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">3</span>, <span class="fl">7</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span></span>
+<span><span class="va">p</span></span>
+<span><span class="co">#&gt; &lt;2D points [3]&gt;</span></span>
+<span><span class="co">#&gt; [1] &lt;x:5, y:2&gt; &lt;x:3, y:2&gt; &lt;x:7, y:2&gt;</span></span></code></pre></div>
 <p>As you can see, the input arguments are recycled, so that all 3 points here have the same <code>y</code> coordinate. Note that the input arguments are not named and only rely on their positions. This might seem odd in the case of points where using <code>x</code> and <code>y</code> as argument names are obvious, but it becomes clear soon why this approach doesn’t scale.</p>
-<p>A vector can, as with points, be created from a set of <code>x</code> and <code>y</code> coordinates, but you could also created it from a vector of points:</p>
+<p>A vector can, as with points, be created from a set of <code>x</code> and <code>y</code> coordinates, but you could also create it from a vector of points:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span class="va">v</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/vec.html">vec</a></span><span class="op">(</span><span class="va">p</span><span class="op">)</span>
-<span class="va">v</span>
-<span class="co">#&gt; &lt;2D vectors [3]&gt;</span>
-<span class="co">#&gt; [1] &lt;x:5, y:2&gt; &lt;x:3, y:2&gt; &lt;x:7, y:2&gt;</span></code></pre></div>
+<code class="sourceCode R"><span><span class="va">v</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/vec.html">vec</a></span><span class="op">(</span><span class="va">p</span><span class="op">)</span></span>
+<span><span class="va">v</span></span>
+<span><span class="co">#&gt; &lt;2D vectors [3]&gt;</span></span>
+<span><span class="co">#&gt; [1] &lt;x:5, y:2&gt; &lt;x:3, y:2&gt; &lt;x:7, y:2&gt;</span></span></code></pre></div>
 <p>As the complexity of the geometry increases so does its number of ways to construct it. A circle in 2D can for instance be constructed from a point and a radius, but it can just as well be constructed from three points in which case it will created the unique circle that goes through all three points (unless they are co-linear):</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span class="co"># Create 3 new points because the ones defined above are co-linear</span>
-<span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/point.html">point</a></span><span class="op">(</span>
-  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">6</span>, <span class="fl">2</span><span class="op">)</span>,
-  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">7</span>, <span class="fl">1</span>, <span class="fl">5</span><span class="op">)</span>
-<span class="op">)</span>
-<span class="va">circ</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/circle.html">circle</a></span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, <span class="va">p</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span>, <span class="va">p</span><span class="op">[</span><span class="fl">3</span><span class="op">]</span><span class="op">)</span>
-<span class="va">circ</span>
-<span class="co">#&gt; &lt;2D circles [1]&gt;</span>
-<span class="co">#&gt; [1] &lt;x:5.5, y:4.5, r2:12.5&gt;</span>
-
-<span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">circ</span><span class="op">)</span>
-<span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">p</span>, add <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></code></pre></div>
+<code class="sourceCode R"><span><span class="co"># Create 3 new points because the ones defined above are co-linear</span></span>
+<span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/point.html">point</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">6</span>, <span class="fl">2</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">7</span>, <span class="fl">1</span>, <span class="fl">5</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">circ</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/circle.html">circle</a></span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, <span class="va">p</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span>, <span class="va">p</span><span class="op">[</span><span class="fl">3</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="va">circ</span></span>
+<span><span class="co">#&gt; &lt;2D circles [1]&gt;</span></span>
+<span><span class="co">#&gt; [1] &lt;x:5.5, y:4.5, r2:12.5&gt;</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">circ</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">p</span>, add <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
 <p><img src="euclid_files/figure-html/unnamed-chunk-4-1.png" width="576"></p>
 <p>It is advised to consult the documentation for each geometry to see the different ways in which they can be created.</p>
 </div>
 <div class="section level2">
 <h2 id="extracting-values">Extracting values<a class="anchor" aria-label="anchor" href="#extracting-values"></a>
 </h2>
-<p>While the geometries in euclid are atomic, they still encode information that can be extracted. For instance, you might be interested in getting the <code>y</code> coordinates of the points in a vector. Such information can be accessed with <code><a href="../reference/parameter.html">parameter()</a></code>:</p>
+<p>While the geometries in euclid are atomic, they still encode information that can be extracted. For instance, you might be interested in getting the <code>y</code> coordinates of the points in a vector. Such information can be accessed with <code><a href="../reference/def.html">def()</a></code>, short for <em>definition</em>:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span class="fu"><a href="../reference/parameter.html">parameter</a></span><span class="op">(</span><span class="va">p</span>, <span class="st">'y'</span><span class="op">)</span>
-<span class="co">#&gt; &lt;exact numerics [3]&gt;</span>
-<span class="co">#&gt; [1] 7 1 5</span></code></pre></div>
-<p>The parameter names of each geometry can be accessed with <code><a href="../reference/euclid_geometry.html">definition_names()</a></code>:</p>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/def.html">def</a></span><span class="op">(</span><span class="va">p</span>, <span class="st">'y'</span><span class="op">)</span></span>
+<span><span class="co">#&gt; &lt;exact numerics [3]&gt;</span></span>
+<span><span class="co">#&gt; [1] 7 1 5</span></span></code></pre></div>
+<p>The definition names of each geometry can be accessed with <code><a href="../reference/def.html">definition_names()</a></code>:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span class="fu"><a href="../reference/euclid_geometry.html">definition_names</a></span><span class="op">(</span><span class="va">circ</span><span class="op">)</span>
-<span class="co">#&gt; [1] "x"  "y"  "r2"</span></code></pre></div>
-<p>Another type of information that can be extracted are the points that make up the geometry. For circles, that would be the center, for segments it would be either the start or end, etc. This can be accessed with the <code><a href="../reference/vertex.html">vertex()</a></code> function:</p>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/def.html">definition_names</a></span><span class="op">(</span><span class="va">circ</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "x"  "y"  "r2"</span></span></code></pre></div>
+<p>You can also use <code><a href="../reference/def.html">def()</a></code> to alter the geometries:</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span class="fu"><a href="../reference/vertex.html">vertex</a></span><span class="op">(</span><span class="va">circ</span><span class="op">)</span>
-<span class="co">#&gt; &lt;2D points [1]&gt;</span>
-<span class="co">#&gt; [1] &lt;x:5.5, y:4.5&gt;</span></code></pre></div>
-<p>For most geometries there is only one vertex to access, but some have several (e.g. segments). The number of vertices in a geometry can be found out with the <code><a href="../reference/euclid_geometry.html">cardinality()</a></code> function:</p>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/def.html">def</a></span><span class="op">(</span><span class="va">circ</span>, <span class="st">"r2"</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fl">1</span></span>
+<span><span class="va">circ</span></span>
+<span><span class="co">#&gt; &lt;2D circles [1]&gt;</span></span>
+<span><span class="co">#&gt; [1] &lt;x:5.5, y:4.5, r2:1&gt;</span></span></code></pre></div>
+<p>Another type of information that can be extracted are the points that make up the geometry. For circles, that would be the center, for segments it would be either the start or end, etc. This can be accessed with the <code>vertex()</code> function:</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span class="va">tri</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/triangle.html">triangle</a></span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, <span class="va">p</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span>, <span class="va">p</span><span class="op">[</span><span class="fl">3</span><span class="op">]</span><span class="op">)</span>
-<span class="fu"><a href="../reference/euclid_geometry.html">cardinality</a></span><span class="op">(</span><span class="va">tri</span><span class="op">)</span>
-<span class="co">#&gt; [1] 3</span>
-<span class="fu"><a href="../reference/vertex.html">vertex</a></span><span class="op">(</span><span class="va">tri</span>, <span class="fl">3</span><span class="op">)</span>
-<span class="co">#&gt; &lt;2D points [1]&gt;</span>
-<span class="co">#&gt; [1] &lt;x:2, y:5&gt;</span></code></pre></div>
-<p>A last choice is to convert the vertex to a matrix. This will put all the parameters in a separate column and create as many rows as the cardinality of the geometry for each element in the vector:</p>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/subgeometries.html">vert</a></span><span class="op">(</span><span class="va">circ</span><span class="op">)</span></span>
+<span><span class="co">#&gt; &lt;2D points [1]&gt;</span></span>
+<span><span class="co">#&gt; [1] &lt;x:5.5, y:4.5&gt;</span></span></code></pre></div>
+<p>For most geometries there is only one vertex to access, but some have several (e.g. segments). The number of vertices in a geometry can be found out with the <code><a href="../reference/euclid_geometry.html">cardinality()</a></code> function:</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">as.matrix</a></span><span class="op">(</span><span class="va">tri</span><span class="op">)</span>
-<span class="co">#&gt;      [,1] [,2]</span>
-<span class="co">#&gt; [1,]    3    7</span>
-<span class="co">#&gt; [2,]    6    1</span>
-<span class="co">#&gt; [3,]    2    5</span></code></pre></div>
-<p>One thing to note with this last approach is that the output will be given in standard R numerics, whereas <code><a href="../reference/parameter.html">parameter()</a></code> will output something else… read on!</p>
+<code class="sourceCode R"><span><span class="va">tri</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/triangle.html">triangle</a></span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, <span class="va">p</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span>, <span class="va">p</span><span class="op">[</span><span class="fl">3</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/euclid_geometry.html">cardinality</a></span><span class="op">(</span><span class="va">tri</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 3</span></span>
+<span><span class="fu"><a href="../reference/subgeometries.html">vert</a></span><span class="op">(</span><span class="va">tri</span>, <span class="fl">3</span><span class="op">)</span></span>
+<span><span class="co">#&gt; &lt;2D points [1]&gt;</span></span>
+<span><span class="co">#&gt; [1] &lt;x:2, y:5&gt;</span></span></code></pre></div>
+<p>If you do not specify a vertex index it will extract all the vertices at once:</p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/subgeometries.html">vert</a></span><span class="op">(</span><span class="va">tri</span><span class="op">)</span></span>
+<span><span class="co">#&gt; &lt;2D points [3]&gt;</span></span>
+<span><span class="co">#&gt; [1] &lt;x:3, y:7&gt; &lt;x:6, y:1&gt; &lt;x:2, y:5&gt;</span></span></code></pre></div>
+<p>Like <code><a href="../reference/def.html">def()</a></code>, <code><a href="../reference/subgeometries.html">vert()</a></code> can also be used for altering the geometries:</p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/subgeometries.html">vert</a></span><span class="op">(</span><span class="va">tri</span>, <span class="fl">1</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/point.html">point</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0</span><span class="op">)</span></span>
+<span><span class="va">tri</span></span>
+<span><span class="co">#&gt; &lt;2D triangles [1]&gt;</span></span>
+<span><span class="co">#&gt; [1] [&lt;x:0, y:0&gt;, &lt;x:6, y:1&gt;, &lt;x:2, y:5&gt;]</span></span></code></pre></div>
+<p>For geometries consisting of multiple vertices (segments, triangles, tetrahedrons, iso rectangles, and iso cuboids) it is also possible to extract the edges of the geometries as a segments vector:</p>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/subgeometries.html">edge</a></span><span class="op">(</span><span class="va">tri</span>, <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="co">#&gt; &lt;2D segments [1]&gt;</span></span>
+<span><span class="co">#&gt; [1] [&lt;x:0, y:0&gt;, &lt;x:6, y:1&gt;]</span></span></code></pre></div>
+<p>Again, not specifying an index extracts them all:</p>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/subgeometries.html">edge</a></span><span class="op">(</span><span class="va">tri</span><span class="op">)</span></span>
+<span><span class="co">#&gt; &lt;2D segments [3]&gt;</span></span>
+<span><span class="co">#&gt; [1] [&lt;x:0, y:0&gt;, &lt;x:6, y:1&gt;] [&lt;x:6, y:1&gt;, &lt;x:2, y:5&gt;] [&lt;x:2, y:5&gt;, &lt;x:0, y:0&gt;]</span></span></code></pre></div>
+<p><code><a href="../reference/subgeometries.html">edge()</a></code> cannot be used to alter geometries - for that you’d need to alter each vertex individually.</p>
+<p>A last choice is to convert the geometry to a matrix. This will put all the definitions in a separate column and create as many rows as the cardinality of the geometry for each element in the vector:</p>
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">as.matrix</a></span><span class="op">(</span><span class="va">tri</span><span class="op">)</span></span>
+<span><span class="co">#&gt;      [,1] [,2]</span></span>
+<span><span class="co">#&gt; [1,]    0    0</span></span>
+<span><span class="co">#&gt; [2,]    6    1</span></span>
+<span><span class="co">#&gt; [3,]    2    5</span></span></code></pre></div>
+<p>One thing to note with this last approach is that the output will be given in standard R numerics, whereas <code><a href="../reference/def.html">def()</a></code> will output something else… read on!</p>
 </div>
 <div class="section level2">
 <h2 id="a-note-on-exactness">A note on exactness<a class="anchor" aria-label="anchor" href="#a-note-on-exactness"></a>
 </h2>
-<p>You might have paused at the output of <code><a href="../reference/parameter.html">parameter()</a></code>:</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span class="fu"><a href="../reference/parameter.html">parameter</a></span><span class="op">(</span><span class="va">tri</span>, <span class="st">'x'</span><span class="op">)</span>
-<span class="co">#&gt; &lt;exact numerics [3]&gt;</span>
-<span class="co">#&gt; [1] 3 6 2</span></code></pre></div>
+<p>You might have paused at the output of <code><a href="../reference/def.html">def()</a></code>:</p>
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/def.html">def</a></span><span class="op">(</span><span class="va">tri</span>, <span class="st">'x'</span><span class="op">)</span></span>
+<span><span class="co">#&gt; &lt;exact numerics [1]&gt;</span></span>
+<span><span class="co">#&gt; [1] 6</span></span></code></pre></div>
 <p>This doesn’t look like a standard R vector. It isn’t! The output is an exact numeric, which is a new type of numeric vector introduced with euclid. The reason for the inclusion of this is that floating points can cause all types of issues with compounding imprecision. Normally this is not an issue in programming (until it is), but in computational geometry it is an absolute nightmare to deal with. Imagine creating a plane based on three points in 3D space, only to find that one of the points doesn’t lie on that plane… not fun!</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span class="co"># Floating point issues at play</span>
-<span class="va">a</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">12</span>, <span class="fl">10</span>, <span class="fl">2</span><span class="op">)</span> <span class="op">/</span> <span class="fl">10</span>
-<span class="va">a</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span> <span class="op">-</span> <span class="va">a</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span> <span class="op">==</span> <span class="va">a</span><span class="op">[</span><span class="fl">3</span><span class="op">]</span>
-<span class="co">#&gt; [1] FALSE</span>
-
-<span class="co"># None of that in euclid</span>
-<span class="va">b</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/exact_numeric.html">exact_numeric</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">12</span>, <span class="fl">10</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span> <span class="op">/</span> <span class="fl">10</span>
-<span class="va">b</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span> <span class="op">-</span> <span class="va">b</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span> <span class="op">==</span> <span class="va">b</span><span class="op">[</span><span class="fl">3</span><span class="op">]</span>
-<span class="co">#&gt; [1] TRUE</span></code></pre></div>
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Floating point issues at play</span></span>
+<span><span class="va">a</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">12</span>, <span class="fl">10</span>, <span class="fl">2</span><span class="op">)</span> <span class="op">/</span> <span class="fl">10</span></span>
+<span><span class="va">a</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span> <span class="op">-</span> <span class="va">a</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span> <span class="op">==</span> <span class="va">a</span><span class="op">[</span><span class="fl">3</span><span class="op">]</span></span>
+<span><span class="co">#&gt; [1] FALSE</span></span>
+<span></span>
+<span><span class="co"># None of that in euclid</span></span>
+<span><span class="va">b</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/exact_numeric.html">exact_numeric</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">12</span>, <span class="fl">10</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span> <span class="op">/</span> <span class="fl">10</span></span>
+<span><span class="va">b</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span> <span class="op">-</span> <span class="va">b</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span> <span class="op">==</span> <span class="va">b</span><span class="op">[</span><span class="fl">3</span><span class="op">]</span></span>
+<span><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
 <p>As you can see, you can perform arithmetic on exact numerics in the way you are used to, and great care has been put in making them behave just like numeric vectors. There are limits, however, since some math operations cannot be performed while ensuring exactness, e.g. <code><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">sqrt()</a></code> (This is also why the radius of circles are given as the squared radius). If this is needed it is necessary to convert to standard numerics, but be aware that any exactness has been lost at that point.</p>
 <p>Everything in euclid is based on exact numbers and thus doesn’t exhibit any issues related to floating point numbers, as long as you don’t convert back and forth between euclid and R types. In the case exact results are not possible, euclid will sometimes provide a function prefixed with <code>approx_*</code> that returns standard numerics (e.g. <code><a href="../reference/geometry_measures.html">approx_area()</a></code>). Approx in this sense shouldn’t mean that it is only calculating an approximation, but simply that the answer cannot be given exact, i.e. the result of <code><a href="../reference/geometry_measures.html">approx_area()</a></code> is true down to the precision of the numeric type (2.22044610^{-16}).</p>
 </div>
@@ -200,14 +228,14 @@
 <li><p><code><a href="../reference/has_intersection.html">has_intersection()</a></code>/<code>%is_intersecting%</code> queries if two geometries are intersecting</p></li>
 </ul>
 <p>We will not showcase all of these - the documentations all have examples. But just to show how they are used we can see how point inclusion in a triangle can be queried:</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/point.html">point</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">50</span>, <span class="cn">TRUE</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">50</span>, <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span>
-<span class="va">t</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/triangle.html">triangle</a></span><span class="op">(</span><span class="fu"><a href="../reference/point.html">point</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">5</span><span class="op">)</span>, <span class="fu"><a href="../reference/point.html">point</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">10</span><span class="op">)</span>, <span class="fu"><a href="../reference/point.html">point</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span>
-<span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">t</span>, col <span class="op">=</span> <span class="st">"grey"</span>, border <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span>
-<span class="fu"><a href="../reference/euclid_plot.html">euclid_plot</a></span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="va">p</span> <span class="op"><a href="../reference/location_predicates.html">%is_on%</a></span> <span class="va">t</span><span class="op">]</span>, pch <span class="op">=</span> <span class="fl">16</span>, col <span class="op">=</span> <span class="st">"firebrick"</span><span class="op">)</span>
-<span class="fu"><a href="../reference/euclid_plot.html">euclid_plot</a></span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="va">p</span> <span class="op"><a href="../reference/location_predicates.html">%is_inside%</a></span> <span class="va">t</span><span class="op">]</span>, pch <span class="op">=</span> <span class="fl">16</span>, col <span class="op">=</span> <span class="st">"steelblue"</span><span class="op">)</span>
-<span class="fu"><a href="../reference/euclid_plot.html">euclid_plot</a></span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="va">p</span> <span class="op"><a href="../reference/location_predicates.html">%is_outside%</a></span> <span class="va">t</span><span class="op">]</span>, pch <span class="op">=</span> <span class="fl">16</span>, col <span class="op">=</span> <span class="st">"goldenrod"</span><span class="op">)</span></code></pre></div>
-<p><img src="euclid_files/figure-html/unnamed-chunk-12-1.png" width="576"></p>
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/point.html">point</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">50</span>, <span class="cn">TRUE</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">50</span>, <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">t</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/triangle.html">triangle</a></span><span class="op">(</span><span class="fu"><a href="../reference/point.html">point</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">5</span><span class="op">)</span>, <span class="fu"><a href="../reference/point.html">point</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">10</span><span class="op">)</span>, <span class="fu"><a href="../reference/point.html">point</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">t</span>, col <span class="op">=</span> <span class="st">"grey"</span>, border <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/euclid_plot.html">euclid_plot</a></span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="va">p</span> <span class="op"><a href="../reference/location_predicates.html">%is_on%</a></span> <span class="va">t</span><span class="op">]</span>, pch <span class="op">=</span> <span class="fl">16</span>, col <span class="op">=</span> <span class="st">"firebrick"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/euclid_plot.html">euclid_plot</a></span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="va">p</span> <span class="op"><a href="../reference/location_predicates.html">%is_inside%</a></span> <span class="va">t</span><span class="op">]</span>, pch <span class="op">=</span> <span class="fl">16</span>, col <span class="op">=</span> <span class="st">"steelblue"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/euclid_plot.html">euclid_plot</a></span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="va">p</span> <span class="op"><a href="../reference/location_predicates.html">%is_outside%</a></span> <span class="va">t</span><span class="op">]</span>, pch <span class="op">=</span> <span class="fl">16</span>, col <span class="op">=</span> <span class="st">"goldenrod"</span><span class="op">)</span></span></code></pre></div>
+<p><img src="euclid_files/figure-html/unnamed-chunk-17-1.png" width="576"></p>
 </div>
 <div class="section level3">
 <h3 id="locations">Locations<a class="anchor" aria-label="anchor" href="#locations"></a>
@@ -221,91 +249,91 @@
 <li><p><code><a href="../reference/equidistant_line.html">equidistant_line()</a></code> calculates the line that remains at equal distance to 2 or 3 points along its trajectory</p></li>
 <li><p><code><a href="../reference/radical.html">radical()</a></code> calculates the radical line or plane of two circles/spheres or the radical point of three circles/spheres</p></li>
 </ul>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span class="va">c1</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/circle.html">circle</a></span><span class="op">(</span><span class="fu"><a href="../reference/point.html">point</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">6</span><span class="op">)</span>, <span class="fl">12</span><span class="op">)</span>
-<span class="va">c2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/circle.html">circle</a></span><span class="op">(</span><span class="fu"><a href="../reference/point.html">point</a></span><span class="op">(</span><span class="op">-</span><span class="fl">5</span>, <span class="fl">0</span><span class="op">)</span>, <span class="fl">3</span><span class="op">)</span>
-<span class="va">c3</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/circle.html">circle</a></span><span class="op">(</span><span class="fu"><a href="../reference/point.html">point</a></span><span class="op">(</span><span class="op">-</span><span class="fl">3</span>, <span class="fl">7</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span>
-
-<span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">c1</span>, <span class="va">c2</span>, <span class="va">c3</span><span class="op">)</span>, bg <span class="op">=</span> <span class="st">"grey"</span>, fg <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span>
-<span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="../reference/radical.html">radical</a></span><span class="op">(</span><span class="va">c1</span>, <span class="va">c2</span><span class="op">)</span>, <span class="fu"><a href="../reference/radical.html">radical</a></span><span class="op">(</span><span class="va">c2</span>, <span class="va">c3</span><span class="op">)</span>, <span class="fu"><a href="../reference/radical.html">radical</a></span><span class="op">(</span><span class="va">c1</span>, <span class="va">c3</span><span class="op">)</span><span class="op">)</span>, col <span class="op">=</span> <span class="st">"firebrick"</span>, add <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></code></pre></div>
-<p><img src="euclid_files/figure-html/unnamed-chunk-13-1.png" width="576"></p>
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">c1</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/circle.html">circle</a></span><span class="op">(</span><span class="fu"><a href="../reference/point.html">point</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">6</span><span class="op">)</span>, <span class="fl">12</span><span class="op">)</span></span>
+<span><span class="va">c2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/circle.html">circle</a></span><span class="op">(</span><span class="fu"><a href="../reference/point.html">point</a></span><span class="op">(</span><span class="op">-</span><span class="fl">5</span>, <span class="fl">0</span><span class="op">)</span>, <span class="fl">3</span><span class="op">)</span></span>
+<span><span class="va">c3</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/circle.html">circle</a></span><span class="op">(</span><span class="fu"><a href="../reference/point.html">point</a></span><span class="op">(</span><span class="op">-</span><span class="fl">3</span>, <span class="fl">7</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">c1</span>, <span class="va">c2</span>, <span class="va">c3</span><span class="op">)</span>, bg <span class="op">=</span> <span class="st">"grey"</span>, fg <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="../reference/radical.html">radical</a></span><span class="op">(</span><span class="va">c1</span>, <span class="va">c2</span><span class="op">)</span>, <span class="fu"><a href="../reference/radical.html">radical</a></span><span class="op">(</span><span class="va">c2</span>, <span class="va">c3</span><span class="op">)</span>, <span class="fu"><a href="../reference/radical.html">radical</a></span><span class="op">(</span><span class="va">c1</span>, <span class="va">c3</span><span class="op">)</span><span class="op">)</span>, col <span class="op">=</span> <span class="st">"firebrick"</span>, add <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<p><img src="euclid_files/figure-html/unnamed-chunk-18-1.png" width="576"></p>
 </div>
 <div class="section level3">
 <h3 id="intersections">Intersections<a class="anchor" aria-label="anchor" href="#intersections"></a>
 </h3>
 <p>Whether or not two geometries intersect, and how, is often needed. We saw in the <a href="#predicates">predicates</a> section that euclid has functionality for calculation <em>if</em> two geometries intersect. It can, however, also return the actual intersection. In general, the return value of an intersection calculation can be quite heterogeneous, as e.g. two segments can intersect in either a point (if the cross), a new segment (if they are parallel and overlap), or not at all. Because of this <code><a href="../reference/intersection.html">intersection()</a></code> returns a list of geometries instead of a geometry vector. If type stability is of concern, there are versions for that (e.g. <code><a href="../reference/intersection.html">intersection_point()</a></code>), but with these it is not possible to distinguish between lack of intersection and an intersection of the wrong type (both are converted to <code>NA</code>).</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span class="va">t</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/triangle.html">triangle</a></span><span class="op">(</span><span class="fu"><a href="../reference/point.html">point</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0</span><span class="op">)</span>, <span class="fu"><a href="../reference/point.html">point</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span>, <span class="fu"><a href="../reference/point.html">point</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span>
-<span class="va">l</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/line.html">line</a></span><span class="op">(</span><span class="fl">1</span>, <span class="op">-</span><span class="fl">1</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span>
-<span class="fu"><a href="../reference/intersection.html">intersection</a></span><span class="op">(</span><span class="va">t</span>, <span class="va">l</span><span class="op">)</span>
-<span class="co">#&gt; [[1]]</span>
-<span class="co">#&gt; &lt;2D segments [1]&gt;</span>
-<span class="co">#&gt; [1] [&lt;x:1, y:1&gt;, &lt;x:0, y:0&gt;]</span>
-<span class="co">#&gt; </span>
-<span class="co">#&gt; [[2]]</span>
-<span class="co">#&gt; &lt;2D points [1]&gt;</span>
-<span class="co">#&gt; [1] &lt;x:0, y:1&gt;</span>
-<span class="co">#&gt; </span>
-<span class="co">#&gt; [[3]]</span>
-<span class="co">#&gt; NULL</span>
-
-<span class="fu"><a href="../reference/intersection.html">intersection_segment</a></span><span class="op">(</span><span class="va">t</span>, <span class="va">l</span><span class="op">)</span>
-<span class="co">#&gt; &lt;2D segments [3]&gt;</span>
-<span class="co">#&gt; [1] [&lt;x:1, y:1&gt;, &lt;x:0, y:0&gt;] &lt;NA&gt;                     &lt;NA&gt;</span></code></pre></div>
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">t</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/triangle.html">triangle</a></span><span class="op">(</span><span class="fu"><a href="../reference/point.html">point</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0</span><span class="op">)</span>, <span class="fu"><a href="../reference/point.html">point</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span>, <span class="fu"><a href="../reference/point.html">point</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">l</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/line.html">line</a></span><span class="op">(</span><span class="fl">1</span>, <span class="op">-</span><span class="fl">1</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/intersection.html">intersection</a></span><span class="op">(</span><span class="va">t</span>, <span class="va">l</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [[1]]</span></span>
+<span><span class="co">#&gt; &lt;2D segments [1]&gt;</span></span>
+<span><span class="co">#&gt; [1] [&lt;x:1, y:1&gt;, &lt;x:0, y:0&gt;]</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; [[2]]</span></span>
+<span><span class="co">#&gt; &lt;2D points [1]&gt;</span></span>
+<span><span class="co">#&gt; [1] &lt;x:0, y:1&gt;</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; [[3]]</span></span>
+<span><span class="co">#&gt; NULL</span></span>
+<span></span>
+<span><span class="fu"><a href="../reference/intersection.html">intersection_segment</a></span><span class="op">(</span><span class="va">t</span>, <span class="va">l</span><span class="op">)</span></span>
+<span><span class="co">#&gt; &lt;2D segments [3]&gt;</span></span>
+<span><span class="co">#&gt; [1] [&lt;x:1, y:1&gt;, &lt;x:0, y:0&gt;] &lt;NA&gt;                     &lt;NA&gt;</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="projections">Projections<a class="anchor" aria-label="anchor" href="#projections"></a>
 </h3>
 <p>Geometries may be projected to lines are planes, which means their coordinates are moved to their closest location on a line or plane. There is also a variant where 3D geometries are converted to their 2D counterpart by mapping their location to a plane.</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/point.html">point</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">100</span>, <span class="fl">8</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">100</span>, <span class="fl">8</span><span class="op">)</span><span class="op">)</span>
-<span class="va">s</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/segment.html">segment</a></span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span>, <span class="va">p</span><span class="op">[</span><span class="fl">5</span><span class="op">:</span><span class="fl">8</span><span class="op">]</span><span class="op">)</span>
-<span class="va">l</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/line.html">line</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">1</span>, <span class="op">-</span><span class="fl">6</span><span class="op">)</span>
-
-<span class="va">s_proj</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/project.html">project</a></span><span class="op">(</span><span class="va">s</span>, <span class="va">l</span><span class="op">)</span>
-<span class="va">s_proj</span>
-<span class="co">#&gt; &lt;2D segments [4]&gt;</span>
-<span class="co">#&gt; [1] [&lt;x:-16.8, y:56.4&gt;, &lt;x:-16.4, y:55.2&gt;]</span>
-<span class="co">#&gt; [2] [&lt;x:-15, y:51&gt;, &lt;x:7.6, y:-16.8&gt;]     </span>
-<span class="co">#&gt; [3] [&lt;x:-9.3, y:33.9&gt;, &lt;x:-8, y:30&gt;]      </span>
-<span class="co">#&gt; [4] [&lt;x:-3.4, y:16.2&gt;, &lt;x:-13.4, y:46.2&gt;]</span>
-
-<span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">l</span>, xlim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">50</span>, <span class="fl">100</span><span class="op">)</span>, ylim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">50</span>, <span class="fl">100</span><span class="op">)</span><span class="op">)</span>
-<span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">s</span>, col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"firebrick"</span>, <span class="st">"goldenrod"</span>, <span class="st">"steelblue"</span>, <span class="st">"forestgreen"</span><span class="op">)</span>, add <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>
-<span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span>
-  <span class="va">s_proj</span>, 
-  col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"firebrick"</span>, <span class="st">"goldenrod"</span>, <span class="st">"steelblue"</span>, <span class="st">"forestgreen"</span><span class="op">)</span>,
-  lwd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">2</span>, length.out <span class="op">=</span> <span class="fl">4</span><span class="op">)</span>,
-  add <span class="op">=</span> <span class="cn">TRUE</span>
-<span class="op">)</span></code></pre></div>
-<p><img src="euclid_files/figure-html/unnamed-chunk-15-1.png" width="576"></p>
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/point.html">point</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">100</span>, <span class="fl">8</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">100</span>, <span class="fl">8</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">s</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/segment.html">segment</a></span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span>, <span class="va">p</span><span class="op">[</span><span class="fl">5</span><span class="op">:</span><span class="fl">8</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="va">l</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/line.html">line</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">1</span>, <span class="op">-</span><span class="fl">6</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">s_proj</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/project.html">project</a></span><span class="op">(</span><span class="va">s</span>, <span class="va">l</span><span class="op">)</span></span>
+<span><span class="va">s_proj</span></span>
+<span><span class="co">#&gt; &lt;2D segments [4]&gt;</span></span>
+<span><span class="co">#&gt; [1] [&lt;x:-16.8, y:56.4&gt;, &lt;x:-16.4, y:55.2&gt;]</span></span>
+<span><span class="co">#&gt; [2] [&lt;x:-15, y:51&gt;, &lt;x:7.6, y:-16.8&gt;]     </span></span>
+<span><span class="co">#&gt; [3] [&lt;x:-9.3, y:33.9&gt;, &lt;x:-8, y:30&gt;]      </span></span>
+<span><span class="co">#&gt; [4] [&lt;x:-3.4, y:16.2&gt;, &lt;x:-13.4, y:46.2&gt;]</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">l</span>, xlim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">50</span>, <span class="fl">100</span><span class="op">)</span>, ylim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">50</span>, <span class="fl">100</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">s</span>, col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"firebrick"</span>, <span class="st">"goldenrod"</span>, <span class="st">"steelblue"</span>, <span class="st">"forestgreen"</span><span class="op">)</span>, add <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span></span>
+<span>  <span class="va">s_proj</span>, </span>
+<span>  col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"firebrick"</span>, <span class="st">"goldenrod"</span>, <span class="st">"steelblue"</span>, <span class="st">"forestgreen"</span><span class="op">)</span>,</span>
+<span>  lwd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">2</span>, length.out <span class="op">=</span> <span class="fl">4</span><span class="op">)</span>,</span>
+<span>  add <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p><img src="euclid_files/figure-html/unnamed-chunk-20-1.png" width="576"></p>
 </div>
 <div class="section level3">
 <h3 id="transformations">Transformations<a class="anchor" aria-label="anchor" href="#transformations"></a>
 </h3>
 <p>Geometries exists in euclidean space (at least those provided by euclid does), and as such can be moved around. Euclid supports all types of affine transformations, with the caveats that circles and spheres remain as circles and spheres even when stretched or sheared (i.e. those transformations only affect their location).</p>
 <p>Euclid has support for creating and combining affine transformation matrices through the affine transformation matrix vector type, which thus allows vectorised transformations of your geometries using the <code><a href="https://rdrr.io/r/base/transform.html" class="external-link">transform()</a></code> generic.</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span class="va">tri</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/triangle.html">triangle</a></span><span class="op">(</span><span class="fu"><a href="../reference/point.html">point</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">0</span><span class="op">)</span>, <span class="fu"><a href="../reference/point.html">point</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">1</span><span class="op">)</span>, <span class="fu"><a href="../reference/point.html">point</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span>
-
-<span class="va">scale</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/affine_transformation.html">affine_scale</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span>
-
-<span class="va">tri_scaled</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/transform.html" class="external-link">transform</a></span><span class="op">(</span><span class="va">tri</span>, <span class="va">scale</span><span class="op">)</span>
-
-<span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">tri</span>, <span class="va">tri_scaled</span><span class="op">)</span>, lty <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></code></pre></div>
-<p><img src="euclid_files/figure-html/unnamed-chunk-16-1.png" width="576"></p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
-<code class="sourceCode R">
-<span class="va">center</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/centroid.html">centroid</a></span><span class="op">(</span><span class="va">tri</span><span class="op">)</span>
-
-<span class="va">move_to_middle</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/affine_transformation.html">affine_translate</a></span><span class="op">(</span><span class="op">-</span><span class="fu"><a href="../reference/vec.html">vec</a></span><span class="op">(</span><span class="va">center</span><span class="op">)</span><span class="op">)</span>
-<span class="co"># Transformations can be stacked by multiplication in reverse order</span>
-<span class="va">scale_center</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/affine_transformation.html">inverse</a></span><span class="op">(</span><span class="va">move_to_middle</span><span class="op">)</span> <span class="op">*</span> <span class="va">scale</span> <span class="op">*</span> <span class="va">move_to_middle</span>
-
-<span class="va">tri_scaled2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/transform.html" class="external-link">transform</a></span><span class="op">(</span><span class="va">tri</span>, <span class="va">scale_center</span><span class="op">)</span>
-
-<span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">tri</span>, <span class="va">tri_scaled2</span><span class="op">)</span>, lty <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></code></pre></div>
-<p><img src="euclid_files/figure-html/unnamed-chunk-16-2.png" width="576"></p>
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">tri</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/triangle.html">triangle</a></span><span class="op">(</span><span class="fu"><a href="../reference/point.html">point</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">0</span><span class="op">)</span>, <span class="fu"><a href="../reference/point.html">point</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">1</span><span class="op">)</span>, <span class="fu"><a href="../reference/point.html">point</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">scale</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/affine_transformation.html">affine_scale</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">tri_scaled</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/transform.html" class="external-link">transform</a></span><span class="op">(</span><span class="va">tri</span>, <span class="va">scale</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">tri</span>, <span class="va">tri_scaled</span><span class="op">)</span>, lty <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p><img src="euclid_files/figure-html/unnamed-chunk-21-1.png" width="576"></p>
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span></span>
+<span><span class="va">center</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/centroid.html">centroid</a></span><span class="op">(</span><span class="va">tri</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">move_to_middle</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/affine_transformation.html">affine_translate</a></span><span class="op">(</span><span class="op">-</span><span class="fu"><a href="../reference/vec.html">vec</a></span><span class="op">(</span><span class="va">center</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co"># Transformations can be stacked by multiplication in reverse order</span></span>
+<span><span class="va">scale_center</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/affine_transformation.html">inverse</a></span><span class="op">(</span><span class="va">move_to_middle</span><span class="op">)</span> <span class="op">*</span> <span class="va">scale</span> <span class="op">*</span> <span class="va">move_to_middle</span></span>
+<span></span>
+<span><span class="va">tri_scaled2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/transform.html" class="external-link">transform</a></span><span class="op">(</span><span class="va">tri</span>, <span class="va">scale_center</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">tri</span>, <span class="va">tri_scaled2</span><span class="op">)</span>, lty <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p><img src="euclid_files/figure-html/unnamed-chunk-21-2.png" width="576"></p>
 </div>
 </div>
 <div class="section level2">
@@ -332,7 +360,7 @@
 
 <div class="pkgdown">
   <p></p>
-<p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.0.1.</p>
+<p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.0.6.</p>
 </div>
 
       </footer>

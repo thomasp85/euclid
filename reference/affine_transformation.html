@@ -83,68 +83,87 @@ roll.</p>
     </div>
 
     <div id="ref-usage">
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="fu">affine_identity</span><span class="op">(</span>dim <span class="op">=</span> <span class="fl">2L</span><span class="op">)</span>
-
-<span class="fu">affine_matrix</span><span class="op">(</span><span class="va">mat</span><span class="op">)</span>
-
-<span class="fu">affine_translate</span><span class="op">(</span><span class="va">vec</span><span class="op">)</span>
-
-<span class="fu">affine_scale</span><span class="op">(</span><span class="va">fac</span>, dim <span class="op">=</span> <span class="fl">2L</span><span class="op">)</span>
-
-<span class="fu">affine_scale2</span><span class="op">(</span>x <span class="op">=</span> <span class="fl">1</span>, y <span class="op">=</span> <span class="fl">1</span>, z <span class="op">=</span> <span class="cn">NA</span>, dim <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span>
-
-<span class="fu">affine_shear</span><span class="op">(</span>
-  x <span class="op">=</span> <span class="cn">NA</span>,
-  y <span class="op">=</span> <span class="cn">NA</span>,
-  xy <span class="op">=</span> <span class="cn">NA</span>,
-  xz <span class="op">=</span> <span class="cn">NA</span>,
-  yx <span class="op">=</span> <span class="cn">NA</span>,
-  yz <span class="op">=</span> <span class="cn">NA</span>,
-  zx <span class="op">=</span> <span class="cn">NA</span>,
-  zy <span class="op">=</span> <span class="cn">NA</span>
-<span class="op">)</span>
-
-<span class="fu">affine_reflect</span><span class="op">(</span>x <span class="op">=</span> <span class="cn">FALSE</span>, y <span class="op">=</span> <span class="cn">FALSE</span>, z <span class="op">=</span> <span class="cn">FALSE</span>, dim <span class="op">=</span> <span class="fl">2L</span><span class="op">)</span>
-
-<span class="fu">affine_rotate</span><span class="op">(</span><span class="va">rho</span>, axis <span class="op">=</span> <span class="cn">NA</span>, direction <span class="op">=</span> <span class="cn">NA</span>, yaw <span class="op">=</span> <span class="cn">NA</span>, pitch <span class="op">=</span> <span class="cn">NA</span>, roll <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span>
-
-<span class="fu">is_affine_transformation</span><span class="op">(</span><span class="va">x</span><span class="op">)</span>
-
-<span class="fu">as_affine_transformation</span><span class="op">(</span><span class="va">x</span><span class="op">)</span>
-
-<span class="fu">inverse</span><span class="op">(</span><span class="va">x</span><span class="op">)</span>
-
-<span class="fu">is_reflecting</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">affine_identity</span><span class="op">(</span>dim <span class="op">=</span> <span class="fl">2L</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">affine_matrix</span><span class="op">(</span><span class="va">mat</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">affine_translate</span><span class="op">(</span><span class="va">vec</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">affine_scale</span><span class="op">(</span><span class="va">fac</span>, dim <span class="op">=</span> <span class="fl">2L</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">affine_scale2</span><span class="op">(</span>x <span class="op">=</span> <span class="fl">1</span>, y <span class="op">=</span> <span class="fl">1</span>, z <span class="op">=</span> <span class="cn">NA</span>, dim <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">affine_shear</span><span class="op">(</span></span>
+<span>  x <span class="op">=</span> <span class="cn">NA</span>,</span>
+<span>  y <span class="op">=</span> <span class="cn">NA</span>,</span>
+<span>  xy <span class="op">=</span> <span class="cn">NA</span>,</span>
+<span>  xz <span class="op">=</span> <span class="cn">NA</span>,</span>
+<span>  yx <span class="op">=</span> <span class="cn">NA</span>,</span>
+<span>  yz <span class="op">=</span> <span class="cn">NA</span>,</span>
+<span>  zx <span class="op">=</span> <span class="cn">NA</span>,</span>
+<span>  zy <span class="op">=</span> <span class="cn">NA</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">affine_reflect</span><span class="op">(</span>x <span class="op">=</span> <span class="cn">FALSE</span>, y <span class="op">=</span> <span class="cn">FALSE</span>, z <span class="op">=</span> <span class="cn">FALSE</span>, dim <span class="op">=</span> <span class="fl">2L</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">affine_rotate</span><span class="op">(</span><span class="va">rho</span>, axis <span class="op">=</span> <span class="cn">NA</span>, direction <span class="op">=</span> <span class="cn">NA</span>, yaw <span class="op">=</span> <span class="cn">NA</span>, pitch <span class="op">=</span> <span class="cn">NA</span>, roll <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">is_affine_transformation</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">as_affine_transformation</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">inverse</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">is_reflecting</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div id="arguments">
     <h2>Arguments</h2>
     <dl><dt>dim</dt>
 <dd><p>The dimensionality of the transformation matrix</p></dd>
+
+
 <dt>mat</dt>
 <dd><p>An object that can be converted to an affine transformation matrix
 vector. Matrices and arrays can be converted provided they have the correct
 dimensions. List of matrices can be converted provided that all matrices have
 the same dimensions and that the dimensions is correct</p></dd>
+
+
 <dt>vec</dt>
 <dd><p>A vector of vectors or an object convertible to one</p></dd>
+
+
 <dt>fac</dt>
 <dd><p>A scaling factor to apply</p></dd>
+
+
 <dt>x, y, z, xy, xz, yx, yz, zx, zy</dt>
 <dd><p>Scaling and shearing factors for each separate
 dimension/plane, or flags to indicate whether to reflect on the given axis</p></dd>
+
+
 <dt>rho</dt>
 <dd><p>An angle in radians to rotate (counterclockwise)</p></dd>
+
+
 <dt>axis</dt>
 <dd><p>For 3 dimensional rotation, which axis to rotate around</p></dd>
+
+
 <dt>direction</dt>
 <dd><p>A direction vector or an object convertible to one</p></dd>
+
+
 <dt>yaw, pitch, roll</dt>
 <dd><p>Angles in radians for yaw, pitch, and roll rotation.</p></dd>
+
 </dl></div>
     <div id="value">
     <h2>Value</h2>
-    <p>An <code>euclid_affine_transformation</code> vector</p>
+    
+
+<p>An <code>euclid_affine_transformation</code> vector</p>
     </div>
     <div id="note">
     <h2>Note</h2>
@@ -163,22 +182,22 @@ location of the center, not the circularity of the geometry.</p>
 
     <div id="ref-examples">
     <h2>Examples</h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span class="co"># Rotate triangle around its centroid and then around the center</span></span>
-<span class="r-in"><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">3</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span>
-<span class="r-in"><span class="va">t</span> <span class="op">&lt;-</span> <span class="fu"><a href="triangle.html">triangle</a></span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, <span class="va">p</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span>, <span class="va">p</span><span class="op">[</span><span class="fl">3</span><span class="op">]</span><span class="op">)</span></span>
-<span class="r-in"></span>
-<span class="r-in"><span class="va">ct</span> <span class="op">&lt;-</span> <span class="fu"><a href="centroid.html">centroid</a></span><span class="op">(</span><span class="va">t</span><span class="op">)</span></span>
-<span class="r-in"><span class="co"># Assemble transformation (remember reverse order)</span></span>
-<span class="r-in"><span class="va">trans</span> <span class="op">&lt;-</span> <span class="fu">affine_rotate</span><span class="op">(</span><span class="va">pi</span><span class="op">/</span><span class="fl">4</span><span class="op">)</span> <span class="op">*</span></span>
-<span class="r-in">  <span class="fu">affine_translate</span><span class="op">(</span><span class="fu"><a href="vec.html">vec</a></span><span class="op">(</span><span class="va">ct</span><span class="op">)</span><span class="op">)</span> <span class="op">*</span></span>
-<span class="r-in">  <span class="fu">affine_rotate</span><span class="op">(</span><span class="fl">2</span><span class="op">*</span><span class="va">pi</span><span class="op">/</span><span class="fl">5</span><span class="op">)</span> <span class="op">*</span></span>
-<span class="r-in">  <span class="fu">affine_translate</span><span class="op">(</span><span class="op">-</span><span class="fu"><a href="vec.html">vec</a></span><span class="op">(</span><span class="va">ct</span><span class="op">)</span><span class="op">)</span></span>
-<span class="r-in"></span>
-<span class="r-in"><span class="va">t2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/transform.html" class="external-link">transform</a></span><span class="op">(</span><span class="va">t</span>, <span class="va">trans</span><span class="op">)</span></span>
-<span class="r-in"></span>
-<span class="r-in"><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">t</span>, <span class="va">t2</span><span class="op">)</span>, col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"grey"</span>, <span class="st">"firebrick"</span><span class="op">)</span>, border <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># Rotate triangle around its centroid and then around the center</span></span></span>
+<span class="r-in"><span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">3</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">t</span> <span class="op">&lt;-</span> <span class="fu"><a href="triangle.html">triangle</a></span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, <span class="va">p</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span>, <span class="va">p</span><span class="op">[</span><span class="fl">3</span><span class="op">]</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="va">ct</span> <span class="op">&lt;-</span> <span class="fu"><a href="centroid.html">centroid</a></span><span class="op">(</span><span class="va">t</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="co"># Assemble transformation (remember reverse order)</span></span></span>
+<span class="r-in"><span><span class="va">trans</span> <span class="op">&lt;-</span> <span class="fu">affine_rotate</span><span class="op">(</span><span class="va">pi</span><span class="op">/</span><span class="fl">4</span><span class="op">)</span> <span class="op">*</span></span></span>
+<span class="r-in"><span>  <span class="fu">affine_translate</span><span class="op">(</span><span class="fu"><a href="vec.html">vec</a></span><span class="op">(</span><span class="va">ct</span><span class="op">)</span><span class="op">)</span> <span class="op">*</span></span></span>
+<span class="r-in"><span>  <span class="fu">affine_rotate</span><span class="op">(</span><span class="fl">2</span><span class="op">*</span><span class="va">pi</span><span class="op">/</span><span class="fl">5</span><span class="op">)</span> <span class="op">*</span></span></span>
+<span class="r-in"><span>  <span class="fu">affine_translate</span><span class="op">(</span><span class="op">-</span><span class="fu"><a href="vec.html">vec</a></span><span class="op">(</span><span class="va">ct</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="va">t2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/transform.html" class="external-link">transform</a></span><span class="op">(</span><span class="va">t</span>, <span class="va">trans</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">t</span>, <span class="va">t2</span><span class="op">)</span>, col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"grey"</span>, <span class="st">"firebrick"</span><span class="op">)</span>, border <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="affine_transformation-1.png" alt="" width="700" height="433"></span>
-<span class="r-in"></span>
+<span class="r-in"><span></span></span>
 </code></pre></div>
     </div>
   </div>
@@ -193,7 +212,7 @@ location of the center, not the circularity of the geometry.</p>
 </div>
 
 <div class="pkgdown">
-  <p></p><p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.0.1.</p>
+  <p></p><p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.0.6.</p>
 </div>
 
       </footer></div>

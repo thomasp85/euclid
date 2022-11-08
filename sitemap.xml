@@ -55,6 +55,9 @@
     <loc>https://r-euclid.com/reference/constant_in.html</loc>
   </url>
   <url>
+    <loc>https://r-euclid.com/reference/def.html</loc>
+  </url>
+  <url>
     <loc>https://r-euclid.com/reference/direction.html</loc>
   </url>
   <url>
@@ -121,9 +124,6 @@
     <loc>https://r-euclid.com/reference/parallel.html</loc>
   </url>
   <url>
-    <loc>https://r-euclid.com/reference/parameter.html</loc>
-  </url>
-  <url>
     <loc>https://r-euclid.com/reference/plane.html</loc>
   </url>
   <url>
@@ -145,6 +145,9 @@
     <loc>https://r-euclid.com/reference/sphere.html</loc>
   </url>
   <url>
+    <loc>https://r-euclid.com/reference/subgeometries.html</loc>
+  </url>
+  <url>
     <loc>https://r-euclid.com/reference/tetrahedron.html</loc>
   </url>
   <url>
@@ -152,9 +155,6 @@
   </url>
   <url>
     <loc>https://r-euclid.com/reference/vec.html</loc>
-  </url>
-  <url>
-    <loc>https://r-euclid.com/reference/vertex.html</loc>
   </url>
   <url>
     <loc>https://r-euclid.com/reference/weighted_point.html</loc>

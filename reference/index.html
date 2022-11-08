@@ -51,7 +51,7 @@
           <p class="section-desc"></p><p>The core of euclid is a range of new primitive vector types modelling different types of geometries. When applicable, the types comes in both a 2 and 3 dimensional version. The vector types behaves much like regular R vectors in terms of subsetting, equality, etc. When it makes sense they also respond to arithmetic and sorting operations.</p>
         </th>
       </tr></tbody><tbody><tr><td>
-          <p><code><a href="euclid_geometry.html">is_geometry()</a></code> <code><a href="euclid_geometry.html">geometry_type()</a></code> <code><a href="euclid_geometry.html">cardinality()</a></code> <code><a href="euclid_geometry.html">definition_names()</a></code> </p>
+          <p><code><a href="euclid_geometry.html">is_geometry()</a></code> <code><a href="euclid_geometry.html">geometry_type()</a></code> <code><a href="euclid_geometry.html">cardinality()</a></code> </p>
         </td>
         <td><p>Vector of geometries</p></td>
       </tr><tr><td>
@@ -87,11 +87,11 @@
         </td>
         <td><p>Vector of points</p></td>
       </tr><tr><td>
-          <p><code><a href="ray.html">ray()</a></code> <code><a href="ray.html">is_ray()</a></code> <code><a href="ray.html">as_ray()</a></code> <code><a href="ray.html">is_segment()</a></code> </p>
+          <p><code><a href="ray.html">ray()</a></code> <code><a href="ray.html">is_ray()</a></code> <code><a href="ray.html">as_ray()</a></code> </p>
         </td>
         <td><p>Vector of rays</p></td>
       </tr><tr><td>
-          <p><code><a href="segment.html">segment()</a></code> <code><a href="segment.html">as_segment()</a></code> </p>
+          <p><code><a href="segment.html">segment()</a></code> <code><a href="segment.html">is_segment()</a></code> <code><a href="segment.html">as_segment()</a></code> </p>
         </td>
         <td><p>Vector of segments</p></td>
       </tr><tr><td>
@@ -123,7 +123,7 @@
         </td>
         <td><p>Exact numeric representation</p></td>
       </tr><tr><td>
-          <p><code><a href="bbox.html">bbox()</a></code> <code><a href="bbox.html">is_bbox()</a></code> <code><a href="bbox.html">as_bbox()</a></code> <code><a href="bbox.html">is_overlapping()</a></code> <code><a href="bbox.html">`%overlaps%`</a></code> </p>
+          <p><code><a href="bbox.html">bbox()</a></code> <code><a href="bbox.html">is_bbox()</a></code> <code><a href="bbox.html">as_bbox()</a></code> </p>
         </td>
         <td><p>Create a vector of bounding boxes</p></td>
       </tr><tr><td>
@@ -135,13 +135,13 @@
           <p class="section-desc"></p><p>Geometries are based on parameters and sometimes supporting points. These can be extracted in various ways.</p>
         </th>
       </tr></tbody><tbody><tr><td>
-          <p><code><a href="parameter.html">parameter()</a></code> </p>
+          <p><code><a href="def.html">def()</a></code> <code><a href="def.html">`def&lt;-`()</a></code> <code><a href="def.html">definition_names()</a></code> </p>
         </td>
         <td><p>Access the exact values that defines the geometries</p></td>
       </tr><tr><td>
-          <p><code><a href="vertex.html">vertex()</a></code> </p>
+          <p><code><a href="subgeometries.html">vert()</a></code> <code><a href="subgeometries.html">`vert&lt;-`()</a></code> <code><a href="subgeometries.html">edge()</a></code> <code><a href="subgeometries.html">edge_count()</a></code> </p>
         </td>
-        <td><p>Extract points from geometries</p></td>
+        <td><p>Extract vertices and edges from geometries</p></td>
       </tr></tbody><tbody><tr><th colspan="2">
           <h2 id="predicates">Predicates <a href="#predicates" class="anchor" aria-hidden="true"></a></h2>
           <p class="section-desc"></p><p>At the core of a lot of geometric algorithms lies predicates on geometries. This is also a place where floating points often leads to failures since e.g. a point constructed to lie on a plane may end up slightly off the plane due to rounding and imprecisions. The euclid predicates are exact, however, as long as the geometries have been constructed within the framework.</p>
@@ -271,7 +271,7 @@
 </div>
 
 <div class="pkgdown">
-  <p></p><p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.0.1.</p>
+  <p></p><p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.0.6.</p>
 </div>
 
       </footer></div>

@@ -67,20 +67,25 @@ that the value of <code>mat[i, j]</code> corresponds to the distance between <co
     </div>
 
     <div id="ref-usage">
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="fu">distance_squared</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span>
-
-<span class="fu">approx_distance_matrix</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">distance_squared</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">approx_distance_matrix</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div id="arguments">
     <h2>Arguments</h2>
     <dl><dt>x, y</dt>
 <dd><p>eometry vectors or bounding boxes</p></dd>
+
 </dl></div>
     <div id="value">
     <h2>Value</h2>
-    <p>A <code>euclid_exact_numeric</code> vector for <code>distance_squared()</code> and a
+    
+
+<p>A <code>euclid_exact_numeric</code> vector for <code>distance_squared()</code> and a
 numeric matrix for <code>distance_matrix()</code></p>
+
+
     </div>
     <div id="see-also">
     <h2>See also</h2>
@@ -91,25 +96,25 @@ numeric matrix for <code>distance_matrix()</code></p>
 
     <div id="ref-examples">
     <h2>Examples</h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span class="co"># Calculate distances between lines and rays in 3D</span></span>
-<span class="r-in"><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">100</span>, <span class="fl">20</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">100</span>, <span class="fl">20</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">100</span>, <span class="fl">20</span><span class="op">)</span><span class="op">)</span></span>
-<span class="r-in"><span class="va">l</span> <span class="op">&lt;-</span> <span class="fu"><a href="line.html">line</a></span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span>, <span class="va">p</span><span class="op">[</span><span class="fl">6</span><span class="op">:</span><span class="fl">10</span><span class="op">]</span><span class="op">)</span></span>
-<span class="r-in"><span class="va">r</span> <span class="op">&lt;-</span> <span class="fu"><a href="ray.html">ray</a></span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="fl">11</span><span class="op">:</span><span class="fl">15</span><span class="op">]</span>, <span class="va">p</span><span class="op">[</span><span class="fl">16</span><span class="op">:</span><span class="fl">20</span><span class="op">]</span><span class="op">)</span></span>
-<span class="r-in"></span>
-<span class="r-in"><span class="co"># Pairwise exact distance</span></span>
-<span class="r-in"><span class="fu">distance_squared</span><span class="op">(</span><span class="va">l</span>, <span class="va">r</span><span class="op">)</span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># Calculate distances between lines and rays in 3D</span></span></span>
+<span class="r-in"><span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">100</span>, <span class="fl">20</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">100</span>, <span class="fl">20</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">100</span>, <span class="fl">20</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">l</span> <span class="op">&lt;-</span> <span class="fu"><a href="line.html">line</a></span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span>, <span class="va">p</span><span class="op">[</span><span class="fl">6</span><span class="op">:</span><span class="fl">10</span><span class="op">]</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">r</span> <span class="op">&lt;-</span> <span class="fu"><a href="ray.html">ray</a></span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="fl">11</span><span class="op">:</span><span class="fl">15</span><span class="op">]</span>, <span class="va">p</span><span class="op">[</span><span class="fl">16</span><span class="op">:</span><span class="fl">20</span><span class="op">]</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Pairwise exact distance</span></span></span>
+<span class="r-in"><span><span class="fu">distance_squared</span><span class="op">(</span><span class="va">l</span>, <span class="va">r</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;exact numerics [5]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1]  817.36926  305.86743   49.73382 3450.47128  129.60459</span>
-<span class="r-in"></span>
-<span class="r-in"><span class="co"># All distances</span></span>
-<span class="r-in"><span class="fu">approx_distance_matrix</span><span class="op">(</span><span class="va">l</span>, <span class="va">r</span><span class="op">)</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>          [,1]      [,2]      [,3]     [,4]      [,5]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] 28.58967 45.221360 29.636183  8.59046 43.796695</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2,] 34.15255 17.489066 48.260429 33.65818  4.881363</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] 19.34672 14.758211  7.052221 39.37752 16.671874</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [4,] 18.29615 20.579345 16.860223 58.74071  2.819346</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [5,] 28.27396  7.959155 26.388822 23.81777 11.384401</span>
-<span class="r-in"></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 7.897289e+02 5.526396e+01 1.342137e-07 5.423641e+03 1.054718e+00</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># All distances</span></span></span>
+<span class="r-in"><span><span class="fu">approx_distance_matrix</span><span class="op">(</span><span class="va">l</span>, <span class="va">r</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          [,1]      [,2]         [,3]     [,4]      [,5]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] 28.10212 23.353453 3.499803e+01 55.59948 37.536355</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2,] 51.81932  7.433974 2.151421e+01 27.67581 14.400701</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] 23.55254 10.545232 3.663518e-04 19.11121 18.656381</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [4,] 30.99268  2.940947 1.092421e+01 73.64537 39.703371</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [5,] 37.68567  2.917013 1.523303e+01 45.09961  1.026995</span>
+<span class="r-in"><span></span></span>
 </code></pre></div>
     </div>
   </div>
@@ -124,7 +129,7 @@ numeric matrix for <code>distance_matrix()</code></p>
 </div>
 
 <div class="pkgdown">
-  <p></p><p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.0.1.</p>
+  <p></p><p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.0.6.</p>
 </div>
 
       </footer></div>

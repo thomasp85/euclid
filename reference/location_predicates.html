@@ -59,37 +59,42 @@ operators.</p>
     </div>
 
     <div id="ref-usage">
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="fu">has_on</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span>
-
-<span class="va">y</span> <span class="op">%is_on%</span> <span class="va">x</span>
-
-<span class="fu">has_inside</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span>
-
-<span class="va">y</span> <span class="op">%is_inside%</span> <span class="va">x</span>
-
-<span class="fu">has_outside</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span>
-
-<span class="va">y</span> <span class="op">%is_outside%</span> <span class="va">x</span>
-
-<span class="fu">has_on_positive_side</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span>
-
-<span class="va">y</span> <span class="op">%is_on_positive_side%</span> <span class="va">x</span>
-
-<span class="fu">has_on_negative_side</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span>
-
-<span class="va">y</span> <span class="op">%is_on_negative_side%</span> <span class="va">x</span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">has_on</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">y</span> <span class="op">%is_on%</span> <span class="va">x</span></span>
+<span></span>
+<span><span class="fu">has_inside</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">y</span> <span class="op">%is_inside%</span> <span class="va">x</span></span>
+<span></span>
+<span><span class="fu">has_outside</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">y</span> <span class="op">%is_outside%</span> <span class="va">x</span></span>
+<span></span>
+<span><span class="fu">has_on_positive_side</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">y</span> <span class="op">%is_on_positive_side%</span> <span class="va">x</span></span>
+<span></span>
+<span><span class="fu">has_on_negative_side</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">y</span> <span class="op">%is_on_negative_side%</span> <span class="va">x</span></span></code></pre></div>
     </div>
 
     <div id="arguments">
     <h2>Arguments</h2>
     <dl><dt>x</dt>
 <dd><p>A geometry vector</p></dd>
+
+
 <dt>y</dt>
 <dd><p>A points vector</p></dd>
+
 </dl></div>
     <div id="value">
     <h2>Value</h2>
-    <p>A logical vector</p>
+    
+
+<p>A logical vector</p>
     </div>
     <div id="details">
     <h2>Details</h2>
@@ -132,19 +137,19 @@ directions and vectors do not define this predicate.</p>
 
     <div id="ref-examples">
     <h2>Examples</h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">50</span>, <span class="cn">TRUE</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">50</span>, <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
-<span class="r-in"><span class="va">t</span> <span class="op">&lt;-</span> <span class="fu"><a href="triangle.html">triangle</a></span><span class="op">(</span><span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">5</span><span class="op">)</span>, <span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">10</span><span class="op">)</span>, <span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
-<span class="r-in"></span>
-<span class="r-in"><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">t</span>, col <span class="op">=</span> <span class="st">"grey"</span>, border <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span></span>
-<span class="r-in"><span class="fu"><a href="euclid_plot.html">euclid_plot</a></span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="va">p</span> <span class="op">%is_on%</span> <span class="va">t</span><span class="op">]</span>, pch <span class="op">=</span> <span class="fl">16</span>, col <span class="op">=</span> <span class="st">"firebrick"</span><span class="op">)</span></span>
-<span class="r-in"><span class="fu"><a href="euclid_plot.html">euclid_plot</a></span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="va">p</span> <span class="op">%is_inside%</span> <span class="va">t</span><span class="op">]</span>, pch <span class="op">=</span> <span class="fl">16</span>, col <span class="op">=</span> <span class="st">"steelblue"</span><span class="op">)</span></span>
-<span class="r-in"><span class="fu"><a href="euclid_plot.html">euclid_plot</a></span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="va">p</span> <span class="op">%is_outside%</span> <span class="va">t</span><span class="op">]</span>, pch <span class="op">=</span> <span class="fl">16</span>, col <span class="op">=</span> <span class="st">"goldenrod"</span><span class="op">)</span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">50</span>, <span class="cn">TRUE</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">50</span>, <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">t</span> <span class="op">&lt;-</span> <span class="fu"><a href="triangle.html">triangle</a></span><span class="op">(</span><span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">5</span><span class="op">)</span>, <span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">10</span><span class="op">)</span>, <span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">t</span>, col <span class="op">=</span> <span class="st">"grey"</span>, border <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="euclid_plot.html">euclid_plot</a></span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="va">p</span> <span class="op">%is_on%</span> <span class="va">t</span><span class="op">]</span>, pch <span class="op">=</span> <span class="fl">16</span>, col <span class="op">=</span> <span class="st">"firebrick"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="euclid_plot.html">euclid_plot</a></span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="va">p</span> <span class="op">%is_inside%</span> <span class="va">t</span><span class="op">]</span>, pch <span class="op">=</span> <span class="fl">16</span>, col <span class="op">=</span> <span class="st">"steelblue"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="euclid_plot.html">euclid_plot</a></span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="va">p</span> <span class="op">%is_outside%</span> <span class="va">t</span><span class="op">]</span>, pch <span class="op">=</span> <span class="fl">16</span>, col <span class="op">=</span> <span class="st">"goldenrod"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="location_predicates-1.png" alt="" width="700" height="433"></span>
-<span class="r-in"></span>
-<span class="r-in"><span class="va">l</span> <span class="op">&lt;-</span> <span class="fu"><a href="line.html">line</a></span><span class="op">(</span><span class="op">-</span><span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span></span>
-<span class="r-in"><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">l</span>, xlim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">10</span><span class="op">)</span>, ylim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">10</span><span class="op">)</span><span class="op">)</span></span>
-<span class="r-in"><span class="fu"><a href="euclid_plot.html">euclid_plot</a></span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="va">p</span> <span class="op">%is_on_positive_side%</span> <span class="va">l</span><span class="op">]</span>, pch <span class="op">=</span> <span class="fl">16</span>, col <span class="op">=</span> <span class="st">"firebrick"</span><span class="op">)</span></span>
-<span class="r-in"><span class="fu"><a href="euclid_plot.html">euclid_plot</a></span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="va">p</span> <span class="op">%is_on_negative_side%</span> <span class="va">l</span><span class="op">]</span>, pch <span class="op">=</span> <span class="fl">16</span>, col <span class="op">=</span> <span class="st">"steelblue"</span><span class="op">)</span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="va">l</span> <span class="op">&lt;-</span> <span class="fu"><a href="line.html">line</a></span><span class="op">(</span><span class="op">-</span><span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">l</span>, xlim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">10</span><span class="op">)</span>, ylim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">10</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="euclid_plot.html">euclid_plot</a></span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="va">p</span> <span class="op">%is_on_positive_side%</span> <span class="va">l</span><span class="op">]</span>, pch <span class="op">=</span> <span class="fl">16</span>, col <span class="op">=</span> <span class="st">"firebrick"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="euclid_plot.html">euclid_plot</a></span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="va">p</span> <span class="op">%is_on_negative_side%</span> <span class="va">l</span><span class="op">]</span>, pch <span class="op">=</span> <span class="fl">16</span>, col <span class="op">=</span> <span class="st">"steelblue"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="location_predicates-2.png" alt="" width="700" height="433"></span>
 </code></pre></div>
     </div>
@@ -160,7 +165,7 @@ directions and vectors do not define this predicate.</p>
 </div>
 
 <div class="pkgdown">
-  <p></p><p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.0.1.</p>
+  <p></p><p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.0.6.</p>
 </div>
 
       </footer></div>

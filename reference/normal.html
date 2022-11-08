@@ -63,7 +63,10 @@ triangles, and planes).</p>
     </div>
 
     <div id="ref-usage">
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="fu">normal</span><span class="op">(</span><span class="va">x</span>, y <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">normal</span><span class="op">(</span><span class="va">x</span>, <span class="va">...</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S3 method for euclid_geometry</span></span>
+<span><span class="fu">normal</span><span class="op">(</span><span class="va">x</span>, y <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div id="arguments">
@@ -71,10 +74,17 @@ triangles, and planes).</p>
     <dl><dt>x, y</dt>
 <dd><p>Geometry vectors. If <code>y</code> is given both <code>x</code> and <code>y</code> must be
 convertible to vectors and be in 3D</p></dd>
+
+
+<dt>...</dt>
+<dd><p>Arguments passed on to methods</p></dd>
+
 </dl></div>
     <div id="value">
     <h2>Value</h2>
-    <p>A vector of directions with the same dimensionality as the input</p>
+    
+
+<p>A vector of directions with the same dimensionality as the input</p>
     </div>
     <div id="see-also">
     <h2>See also</h2>
@@ -85,27 +95,27 @@ convertible to vectors and be in 3D</p></dd>
 
     <div id="ref-examples">
     <h2>Examples</h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span class="co"># Get normals to a vector of directions</span></span>
-<span class="r-in"><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="direction.html">direction</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">5</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">10</span>,<span class="fl">5</span><span class="op">)</span><span class="op">)</span></span>
-<span class="r-in"><span class="fu">normal</span><span class="op">(</span><span class="va">d</span><span class="op">)</span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># Get normals to a vector of directions</span></span></span>
+<span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="direction.html">direction</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">5</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">10</span>,<span class="fl">5</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">normal</span><span class="op">(</span><span class="va">d</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D directions [5]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;dx:-5, dy:4&gt;  &lt;dx:-10, dy:2&gt; &lt;dx:-1, dy:8&gt;  &lt;dx:-6, dy:7&gt;  &lt;dx:-2, dy:9&gt; </span>
-<span class="r-in"></span>
-<span class="r-in"><span class="co"># Get the normal of a triangle</span></span>
-<span class="r-in"><span class="va">t</span> <span class="op">&lt;-</span> <span class="fu"><a href="triangle.html">triangle</a></span><span class="op">(</span><span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fl">4</span>, <span class="fl">7</span>, <span class="fl">1</span><span class="op">)</span>, <span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fl">9</span>, <span class="fl">2</span>, <span class="fl">1</span><span class="op">)</span>, <span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">6</span>, <span class="fl">8</span><span class="op">)</span><span class="op">)</span></span>
-<span class="r-in"><span class="fu">normal</span><span class="op">(</span><span class="va">t</span><span class="op">)</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;dx:-3, dy:6&gt;  &lt;dx:-6, dy:4&gt;  &lt;dx:-10, dy:3&gt; &lt;dx:-5, dy:9&gt;  &lt;dx:-8, dy:5&gt; </span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Get the normal of a triangle</span></span></span>
+<span class="r-in"><span><span class="va">t</span> <span class="op">&lt;-</span> <span class="fu"><a href="triangle.html">triangle</a></span><span class="op">(</span><span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fl">4</span>, <span class="fl">7</span>, <span class="fl">1</span><span class="op">)</span>, <span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fl">9</span>, <span class="fl">2</span>, <span class="fl">1</span><span class="op">)</span>, <span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">6</span>, <span class="fl">8</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">normal</span><span class="op">(</span><span class="va">t</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;3D directions [1]&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;dx:-35, dy:-35, dz:-20&gt;</span>
-<span class="r-in"></span>
-<span class="r-in"><span class="co"># equivalent to the normal of the supporting plane</span></span>
-<span class="r-in"><span class="fu">normal</span><span class="op">(</span><span class="va">t</span><span class="op">)</span> <span class="op">==</span> <span class="fu">normal</span><span class="op">(</span><span class="fu"><a href="plane.html">as_plane</a></span><span class="op">(</span><span class="va">t</span><span class="op">)</span><span class="op">)</span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># equivalent to the normal of the supporting plane</span></span></span>
+<span class="r-in"><span><span class="fu">normal</span><span class="op">(</span><span class="va">t</span><span class="op">)</span> <span class="op">==</span> <span class="fu">normal</span><span class="op">(</span><span class="fu"><a href="plane.html">as_plane</a></span><span class="op">(</span><span class="va">t</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>
-<span class="r-in"></span>
-<span class="r-in"><span class="co"># Get direction orthogonal to two vectors</span></span>
-<span class="r-in"><span class="fu">normal</span><span class="op">(</span><span class="fu"><a href="vec.html">vec</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">2</span>, <span class="op">-</span><span class="fl">7</span><span class="op">)</span>, <span class="fu"><a href="vec.html">vec</a></span><span class="op">(</span><span class="op">-</span><span class="fl">1</span>, <span class="fl">4</span>, <span class="fl">9</span><span class="op">)</span><span class="op">)</span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Get direction orthogonal to two vectors</span></span></span>
+<span class="r-in"><span><span class="fu">normal</span><span class="op">(</span><span class="fu"><a href="vec.html">vec</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">2</span>, <span class="op">-</span><span class="fl">7</span><span class="op">)</span>, <span class="fu"><a href="vec.html">vec</a></span><span class="op">(</span><span class="op">-</span><span class="fl">1</span>, <span class="fl">4</span>, <span class="fl">9</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;3D directions [1]&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;dx:46, dy:-38, dz:22&gt;</span>
-<span class="r-in"></span>
+<span class="r-in"><span></span></span>
 </code></pre></div>
     </div>
   </div>
@@ -120,7 +130,7 @@ convertible to vectors and be in 3D</p></dd>
 </div>
 
 <div class="pkgdown">
-  <p></p><p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.0.1.</p>
+  <p></p><p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.0.6.</p>
 </div>
 
       </footer></div>

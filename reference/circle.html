@@ -59,25 +59,32 @@ the circle is considered <a href="is_degenerate.html">degenerate</a>.</p>
     </div>
 
     <div id="ref-usage">
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="fu">circle</span><span class="op">(</span><span class="va">...</span>, default_dim <span class="op">=</span> <span class="fl">2</span><span class="op">)</span>
-
-<span class="fu">is_circle</span><span class="op">(</span><span class="va">x</span><span class="op">)</span>
-
-<span class="fu">as_circle</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">circle</span><span class="op">(</span><span class="va">...</span>, default_dim <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">is_circle</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">as_circle</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div id="arguments">
     <h2>Arguments</h2>
     <dl><dt>...</dt>
 <dd><p>Various input. See the Constructor section.</p></dd>
+
+
 <dt>default_dim</dt>
 <dd><p>The dimensionality when constructing an empty vector</p></dd>
+
+
 <dt>x</dt>
 <dd><p>A circle vector or an object to convert to it</p></dd>
+
 </dl></div>
     <div id="value">
     <h2>Value</h2>
-    <p>An <code>euclid_circle</code> vector</p>
+    
+
+<p>An <code>euclid_circle</code> vector</p>
     </div>
     <div id="constructors">
     <h2>Constructors</h2>
@@ -130,86 +137,88 @@ intersect.</p></li>
 
     <div id="ref-examples">
     <h2>Examples</h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span class="co">## 2 Dimensions</span></span>
-<span class="r-in"></span>
-<span class="r-in"><span class="va">point1</span> <span class="op">&lt;-</span> <span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span><span class="op">)</span></span>
-<span class="r-in"><span class="va">point2</span> <span class="op">&lt;-</span> <span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span><span class="op">)</span></span>
-<span class="r-in"><span class="va">point3</span> <span class="op">&lt;-</span> <span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span><span class="op">)</span></span>
-<span class="r-in"><span class="va">number</span> <span class="op">&lt;-</span> <span class="fu"><a href="exact_numeric.html">exact_numeric</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">)</span></span>
-<span class="r-in"></span>
-<span class="r-in"><span class="co"># Construction with center and radius</span></span>
-<span class="r-in"><span class="va">circ</span> <span class="op">&lt;-</span> <span class="fu">circle</span><span class="op">(</span><span class="va">point1</span>, <span class="va">number</span><span class="op">)</span></span>
-<span class="r-in"><span class="va">circ</span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co">## 2 Dimensions</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="va">point1</span> <span class="op">&lt;-</span> <span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">point2</span> <span class="op">&lt;-</span> <span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">point3</span> <span class="op">&lt;-</span> <span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">number</span> <span class="op">&lt;-</span> <span class="fu"><a href="exact_numeric.html">exact_numeric</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Construction with center and radius</span></span></span>
+<span class="r-in"><span><span class="va">circ</span> <span class="op">&lt;-</span> <span class="fu">circle</span><span class="op">(</span><span class="va">point1</span>, <span class="va">number</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">circ</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D circles [5]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:0.6, y:0.289, r2:1&gt;    &lt;x:0.645, y:0.559, r2:2&gt; </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3] &lt;x:0.801, y:0.469, r2:3&gt;  &lt;x:0.941, y:0.338, r2:4&gt; </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [5] &lt;x:0.929, y:0.0998, r2:5&gt;</span>
-<span class="r-in"><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">circ</span><span class="op">)</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:0.469, y:0.639, r2:1&gt;   &lt;x:0.00531, y:0.837, r2:2&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3] &lt;x:0.536, y:0.254, r2:3&gt;   &lt;x:0.687, y:0.897, r2:4&gt;  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [5] &lt;x:0.58, y:0.454, r2:5&gt;   </span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">circ</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="circle-1.png" alt="" width="700" height="433"></span>
-<span class="r-in"></span>
-<span class="r-in"><span class="co"># integers and numerics are converted automatically</span></span>
-<span class="r-in"><span class="fu">circle</span><span class="op">(</span><span class="va">point1</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">)</span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># integers and numerics are converted automatically</span></span></span>
+<span class="r-in"><span><span class="fu">circle</span><span class="op">(</span><span class="va">point1</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D circles [5]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:0.6, y:0.289, r2:1&gt;    &lt;x:0.645, y:0.559, r2:2&gt; </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3] &lt;x:0.801, y:0.469, r2:3&gt;  &lt;x:0.941, y:0.338, r2:4&gt; </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [5] &lt;x:0.929, y:0.0998, r2:5&gt;</span>
-<span class="r-in"></span>
-<span class="r-in"><span class="co"># You are free to name the input for readability</span></span>
-<span class="r-in"><span class="fu">circle</span><span class="op">(</span>center <span class="op">=</span> <span class="va">point1</span>, radius <span class="op">=</span> <span class="va">number</span><span class="op">)</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:0.469, y:0.639, r2:1&gt;   &lt;x:0.00531, y:0.837, r2:2&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3] &lt;x:0.536, y:0.254, r2:3&gt;   &lt;x:0.687, y:0.897, r2:4&gt;  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [5] &lt;x:0.58, y:0.454, r2:5&gt;   </span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># You are free to name the input for readability</span></span></span>
+<span class="r-in"><span><span class="fu">circle</span><span class="op">(</span>center <span class="op">=</span> <span class="va">point1</span>, radius <span class="op">=</span> <span class="va">number</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D circles [5]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:0.6, y:0.289, r2:1&gt;    &lt;x:0.645, y:0.559, r2:2&gt; </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3] &lt;x:0.801, y:0.469, r2:3&gt;  &lt;x:0.941, y:0.338, r2:4&gt; </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [5] &lt;x:0.929, y:0.0998, r2:5&gt;</span>
-<span class="r-in"></span>
-<span class="r-in"><span class="co"># Construction with 2 points</span></span>
-<span class="r-in"><span class="fu">circle</span><span class="op">(</span><span class="va">point1</span>, <span class="va">point2</span><span class="op">)</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:0.469, y:0.639, r2:1&gt;   &lt;x:0.00531, y:0.837, r2:2&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3] &lt;x:0.536, y:0.254, r2:3&gt;   &lt;x:0.687, y:0.897, r2:4&gt;  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [5] &lt;x:0.58, y:0.454, r2:5&gt;   </span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Construction with 2 points</span></span></span>
+<span class="r-in"><span><span class="fu">circle</span><span class="op">(</span><span class="va">point1</span>, <span class="va">point2</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D circles [5]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:0.544, y:0.298, r2:0.00312&gt; &lt;x:0.467, y:0.679, r2:0.0462&gt; </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3] &lt;x:0.631, y:0.411, r2:0.0321&gt;  &lt;x:0.953, y:0.231, r2:0.0115&gt; </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [5] &lt;x:0.654, y:0.169, r2:0.0804&gt; </span>
-<span class="r-in"></span>
-<span class="r-in"><span class="co"># Construction with 3 points</span></span>
-<span class="r-in"><span class="fu">circle</span><span class="op">(</span><span class="va">point1</span>, <span class="va">point2</span>, <span class="va">point3</span><span class="op">)</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:0.453, y:0.554, r2:0.00746&gt; &lt;x:0.479, y:0.726, r2:0.237&gt;  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3] &lt;x:0.713, y:0.3, r2:0.0334&gt;    &lt;x:0.816, y:0.691, r2:0.059&gt;  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [5] &lt;x:0.294, y:0.516, r2:0.0856&gt; </span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Construction with 3 points</span></span></span>
+<span class="r-in"><span><span class="fu">circle</span><span class="op">(</span><span class="va">point1</span>, <span class="va">point2</span>, <span class="va">point3</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D circles [5]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:0.585, y:0.548, r2:0.0675&gt; &lt;x:0.548, y:0.8, r2:0.0672&gt;  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3] &lt;x:0.506, y:0.776, r2:0.181&gt;  &lt;x:0.576, y:0.188, r2:0.155&gt; </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [5] &lt;x:0.679, y:0.271, r2:0.0916&gt;</span>
-<span class="r-in"></span>
-<span class="r-in"><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu">circle</span><span class="op">(</span><span class="va">point1</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, <span class="va">point1</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span>, <span class="va">point1</span><span class="op">[</span><span class="fl">3</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span>
-<span class="r-in"><span class="fu"><a href="euclid_plot.html">euclid_plot</a></span><span class="op">(</span><span class="va">point1</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">]</span>, col <span class="op">=</span> <span class="st">"firebrick"</span>, pch <span class="op">=</span> <span class="fl">16</span>, cex <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:0.181, y:0.604, r2:0.0844&gt; &lt;x:0.426, y:0.498, r2:0.292&gt; </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3] &lt;x:0.715, y:0.292, r2:0.0335&gt; &lt;x:0.685, y:0.609, r2:0.083&gt; </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [5] &lt;x:0.326, y:0.661, r2:0.108&gt; </span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu">circle</span><span class="op">(</span><span class="va">point1</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, <span class="va">point1</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span>, <span class="va">point1</span><span class="op">[</span><span class="fl">3</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="euclid_plot.html">euclid_plot</a></span><span class="op">(</span><span class="va">point1</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">]</span>, col <span class="op">=</span> <span class="st">"firebrick"</span>, pch <span class="op">=</span> <span class="fl">16</span>, cex <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="circle-2.png" alt="" width="700" height="433"></span>
-<span class="r-in"></span>
-<span class="r-in"><span class="co">## 3 Dimensions</span></span>
-<span class="r-in"></span>
-<span class="r-in"><span class="va">point1</span> <span class="op">&lt;-</span> <span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span><span class="op">)</span></span>
-<span class="r-in"><span class="va">point2</span> <span class="op">&lt;-</span> <span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span><span class="op">)</span></span>
-<span class="r-in"><span class="va">point3</span> <span class="op">&lt;-</span> <span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span><span class="op">)</span></span>
-<span class="r-in"></span>
-<span class="r-in"><span class="va">circ</span> <span class="op">&lt;-</span> <span class="fu">circle</span><span class="op">(</span><span class="va">point1</span>, <span class="va">point2</span>, <span class="va">point3</span><span class="op">)</span></span>
-<span class="r-in"></span>
-<span class="r-in"><span class="fu">circle</span><span class="op">(</span><span class="va">point1</span>, <span class="va">number</span>, <span class="fu"><a href="vec.html">as_vec</a></span><span class="op">(</span><span class="va">point2</span><span class="op">)</span><span class="op">)</span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co">## 3 Dimensions</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="va">point1</span> <span class="op">&lt;-</span> <span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">point2</span> <span class="op">&lt;-</span> <span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">point3</span> <span class="op">&lt;-</span> <span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="va">circ</span> <span class="op">&lt;-</span> <span class="fu">circle</span><span class="op">(</span><span class="va">point1</span>, <span class="va">point2</span>, <span class="va">point3</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="fu">circle</span><span class="op">(</span><span class="va">point1</span>, <span class="va">number</span>, <span class="fu"><a href="vec.html">as_vec</a></span><span class="op">(</span><span class="va">point2</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;3D circles [5]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:0.796, y:0.0135, z:0.947, r2:1, dx:0.653, dy:0.921, dz:0.382&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2] &lt;x:0.161, y:0.912, z:0.569, r2:2, dx:0.489, dy:0.736, dz:0.192&gt; </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3] &lt;x:0.125, y:0.982, z:0.783, r2:3, dx:0.501, dy:0.479, dz:0.0157&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [4] &lt;x:0.9, y:0.756, z:0.731, r2:4, dx:0.227, dy:0.0219, dz:0.0796&gt; </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [5] &lt;x:0.986, y:0.419, z:0.433, r2:5, dx:0.122, dy:0.395, dz:0.631&gt; </span>
-<span class="r-in"></span>
-<span class="r-in"><span class="co"># Conversion</span></span>
-<span class="r-in"><span class="fu"><a href="plane.html">as_plane</a></span><span class="op">(</span><span class="va">circ</span><span class="op">)</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:0.825, y:0.603, z:0.0652, r2:1, dx:0.0176, dy:0.62, dz:0.958&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2] &lt;x:0.337, y:0.93, z:0.894, r2:2, dx:0.132, dy:0.254, dz:0.00943&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3] &lt;x:0.712, y:0.57, z:0.194, r2:3, dx:0.372, dy:0.893, dz:0.259&gt;  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [4] &lt;x:0.823, y:0.219, z:0.853, r2:4, dx:0.667, dy:0.963, dz:0.192&gt; </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [5] &lt;x:0.18, y:0.609, z:0.0761, r2:5, dx:0.0768, dy:0.239, dz:0.123&gt;</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Conversion</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="plane.html">as_plane</a></span><span class="op">(</span><span class="va">circ</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;3D euclid_planes [5]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;a:-0.135, b:0.129, c:0.242, d:-0.123&gt;     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2] &lt;a:-0.14, b:0.0388, c:-0.14, d:0.0671&gt;     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3] &lt;a:-0.0296, b:0.156, c:-0.117, d:-0.0582&gt;  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [4] &lt;a:0.0446, b:0.0273, c:-0.0768, d:-0.00463&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [5] &lt;a:0.058, b:0.202, c:0.278, d:-0.262&gt;      </span>
-<span class="r-in"></span>
-<span class="r-in"><span class="fu"><a href="sphere.html">as_sphere</a></span><span class="op">(</span><span class="va">circ</span><span class="op">)</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;a:0.327, b:-0.0552, c:0.297, d:-0.256&gt;  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2] &lt;a:-0.311, b:0.207, c:-0.0863, d:-0.0107&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3] &lt;a:0.142, b:0.13, c:0.1, d:-0.195&gt;       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [4] &lt;a:0.184, b:-0.127, c:-0.187, d:0.0361&gt;  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [5] &lt;a:-0.201, b:0.0884, c:0.254, d:-0.0369&gt; </span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="fu"><a href="sphere.html">as_sphere</a></span><span class="op">(</span><span class="va">circ</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;3D euclid_spheres [5]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:1.01, y:0.575, z:0.766, r2:0.393&gt;  &lt;x:0.206, y:0.525, z:0.417, r2:0.175&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3] &lt;x:0.634, y:0.85, z:0.478, r2:0.369&gt;  &lt;x:2.01, y:-1.19, z:0.687, r2:5.02&gt;  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [5] &lt;x:0.581, y:0.26, z:0.633, r2:0.229&gt; </span>
-<span class="r-in"></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:0.45, y:0.894, z:0.532, r2:0.443&gt;  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2] &lt;x:0.24, y:0.598, z:0.446, r2:0.321&gt;  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3] &lt;x:0.499, y:0.654, z:0.387, r2:0.0897&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [4] &lt;x:0.55, y:0.459, z:0.421, r2:0.32&gt;   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [5] &lt;x:0.455, y:0.368, z:0.377, r2:0.224&gt; </span>
+<span class="r-in"><span></span></span>
 </code></pre></div>
     </div>
   </div>
@@ -224,7 +233,7 @@ intersect.</p></li>
 </div>
 
 <div class="pkgdown">
-  <p></p><p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.0.1.</p>
+  <p></p><p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.0.6.</p>
 </div>
 
       </footer></div>

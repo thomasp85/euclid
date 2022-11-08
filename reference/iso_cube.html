@@ -61,23 +61,28 @@ its vertices are coplanar.</p>
     </div>
 
     <div id="ref-usage">
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="fu">iso_cube</span><span class="op">(</span><span class="va">...</span><span class="op">)</span>
-
-<span class="fu">is_iso_cube</span><span class="op">(</span><span class="va">x</span><span class="op">)</span>
-
-<span class="fu">as_iso_cube</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">iso_cube</span><span class="op">(</span><span class="va">...</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">is_iso_cube</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">as_iso_cube</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div id="arguments">
     <h2>Arguments</h2>
     <dl><dt>...</dt>
 <dd><p>Various input. See the Constructor section.</p></dd>
+
+
 <dt>x</dt>
 <dd><p>A vector of iso cubes or an object to convert to it</p></dd>
+
 </dl></div>
     <div id="value">
     <h2>Value</h2>
-    <p>An <code>euclid_iso_cube</code> vector</p>
+    
+
+<p>An <code>euclid_iso_cube</code> vector</p>
     </div>
     <div id="constructors">
     <h2>Constructors</h2>
@@ -113,21 +118,21 @@ minimum y, minimum z, maximum x, maximum y, and maximum z</p></li>
 
     <div id="ref-examples">
     <h2>Examples</h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span class="co"># Construction</span></span>
-<span class="r-in"><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">2</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">2</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
-<span class="r-in"><span class="fu">iso_cube</span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, <span class="va">p</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span><span class="op">)</span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># Construction</span></span></span>
+<span class="r-in"><span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">2</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">2</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">iso_cube</span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, <span class="va">p</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;3D euclid_iso_cubes [1]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] [&lt;x:1, y:4, z:1&gt;, &lt;x:4, y:4, z:1&gt;, &lt;x:4, y:8, z:1&gt;, &lt;x:1, y:8, z:1&gt;, &lt;x:1, y:8, z:9&gt;, &lt;x:1, y:4, z:9&gt;, &lt;x:4, y:4, z:9&gt;, &lt;x:4, y:8, z:9&gt;]</span>
-<span class="r-in"></span>
-<span class="r-in"><span class="fu">iso_cube</span><span class="op">(</span><span class="fl">4</span>, <span class="fl">10</span>, <span class="fl">7</span>, <span class="fl">16</span>, <span class="op">-</span><span class="fl">4</span>, <span class="fl">0</span><span class="op">)</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] [&lt;x:8, y:1, z:1&gt;, &lt;x:9, y:1, z:1&gt;, &lt;x:9, y:6, z:1&gt;, &lt;x:8, y:6, z:1&gt;, &lt;x:8, y:6, z:7&gt;, &lt;x:8, y:1, z:7&gt;, &lt;x:9, y:1, z:7&gt;, &lt;x:9, y:6, z:7&gt;]</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="fu">iso_cube</span><span class="op">(</span><span class="fl">4</span>, <span class="fl">10</span>, <span class="fl">7</span>, <span class="fl">16</span>, <span class="op">-</span><span class="fl">4</span>, <span class="fl">0</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;3D euclid_iso_cubes [1]&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] [&lt;x:4, y:10, z:7&gt;, &lt;x:16, y:10, z:7&gt;, &lt;x:16, y:-4, z:7&gt;, &lt;x:4, y:-4, z:7&gt;, &lt;x:4, y:-4, z:0&gt;, &lt;x:4, y:10, z:0&gt;, &lt;x:16, y:10, z:0&gt;, &lt;x:16, y:-4, z:0&gt;]</span>
-<span class="r-in"></span>
-<span class="r-in"><span class="va">s</span> <span class="op">&lt;-</span> <span class="fu"><a href="sphere.html">sphere</a></span><span class="op">(</span><span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">9</span>, <span class="fl">2</span><span class="op">)</span>, <span class="fl">13</span><span class="op">)</span></span>
-<span class="r-in"><span class="fu">iso_cube</span><span class="op">(</span><span class="fu"><a href="bbox.html">bbox</a></span><span class="op">(</span><span class="va">s</span><span class="op">)</span><span class="op">)</span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="va">s</span> <span class="op">&lt;-</span> <span class="fu"><a href="sphere.html">sphere</a></span><span class="op">(</span><span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">9</span>, <span class="fl">2</span><span class="op">)</span>, <span class="fl">13</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">iso_cube</span><span class="op">(</span><span class="fu"><a href="bbox.html">bbox</a></span><span class="op">(</span><span class="va">s</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;3D euclid_iso_cubes [1]&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] [&lt;x:1.39, y:5.39, z:-1.61&gt;, &lt;x:8.61, y:5.39, z:-1.61&gt;, &lt;x:8.61, y:12.6, z:-1.61&gt;, &lt;x:1.39, y:12.6, z:-1.61&gt;, &lt;x:1.39, y:12.6, z:5.61&gt;, &lt;x:1.39, y:5.39, z:5.61&gt;, &lt;x:8.61, y:5.39, z:5.61&gt;, &lt;x:8.61, y:12.6, z:5.61&gt;]</span>
-<span class="r-in"></span>
+<span class="r-in"><span></span></span>
 </code></pre></div>
     </div>
   </div>
@@ -142,7 +147,7 @@ minimum y, minimum z, maximum x, maximum y, and maximum z</p></li>
 </div>
 
 <div class="pkgdown">
-  <p></p><p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.0.1.</p>
+  <p></p><p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.0.6.</p>
 </div>
 
       </footer></div>
