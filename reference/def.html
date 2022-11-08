@@ -142,12 +142,12 @@ be <code>sum(cardinality(x))</code> (matching the return of <code>as.matrix(x)</
 <span class="r-in"><span>             <span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">4</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">4</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">def</span><span class="op">(</span><span class="va">s</span>, <span class="st">"x"</span>, <span class="fl">1L</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;exact numerics [4]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 8 3 7 5</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 8 5 2 4</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Get y for all subelements</span></span></span>
 <span class="r-in"><span><span class="fu">def</span><span class="op">(</span><span class="va">s</span>, <span class="st">"y"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;exact numerics [4]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 2 9 3 4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1]  1 10  5  7</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Extract cell values from transformation matrices</span></span></span>
 <span class="r-in"><span><span class="va">m</span> <span class="op">&lt;-</span> <span class="fu"><a href="affine_transformation.html">affine_rotate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">pi</span><span class="op">/</span><span class="fl">2</span>, <span class="va">pi</span><span class="op">/</span><span class="fl">3</span><span class="op">)</span><span class="op">)</span></span></span>

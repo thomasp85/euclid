@@ -140,29 +140,29 @@ segments.</p></li>
 <span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu">direction</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">3</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">d</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D directions [3]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;dx:5, dy:10&gt; &lt;dx:4, dy:9&gt;  &lt;dx:3, dy:2&gt; </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;dx:3, dy:7&gt; &lt;dx:8, dy:5&gt; &lt;dx:4, dy:2&gt;</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">d</span>, col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"firebrick"</span>, <span class="st">"goldenrod"</span>, <span class="st">"steelblue"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="direction-1.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># flipping the direction</span></span></span>
 <span class="r-in"><span><span class="op">-</span><span class="va">d</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D directions [3]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;dx:-5, dy:-10&gt; &lt;dx:-4, dy:-9&gt;  &lt;dx:-3, dy:-2&gt; </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;dx:-3, dy:-7&gt; &lt;dx:-8, dy:-5&gt; &lt;dx:-4, dy:-2&gt;</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Relations</span></span></span>
 <span class="r-in"><span><span class="va">d</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span> <span class="op">&lt;</span> <span class="va">d</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] FALSE</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min</a></span><span class="op">(</span><span class="va">d</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D directions [1]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;dx:3, dy:2&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;dx:4, dy:2&gt;</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/sort.html" class="external-link">sort</a></span><span class="op">(</span><span class="va">d</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D directions [3]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;dx:3, dy:2&gt;  &lt;dx:5, dy:10&gt; &lt;dx:4, dy:9&gt; </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;dx:4, dy:2&gt; &lt;dx:8, dy:5&gt; &lt;dx:3, dy:7&gt;</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">between</span><span class="op">(</span><span class="va">d</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, <span class="va">d</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span>, <span class="va">d</span><span class="op">[</span><span class="fl">3</span><span class="op">]</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>
