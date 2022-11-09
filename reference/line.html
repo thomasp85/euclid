@@ -133,21 +133,21 @@ point and extending in the given direction.</p></li>
 <span class="r-in"><span><span class="va">l</span> <span class="op">&lt;-</span> <span class="fu">line</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">2</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">2</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">l</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D lines [2]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;a:9, b:2, c:4&gt; &lt;a:2, b:6, c:6&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;a:4, b:8, c:3&gt; &lt;a:5, b:1, c:8&gt;</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># 3D lines cannot be constructed from coefficients</span></span></span>
 <span class="r-in"><span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">6</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">6</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">6</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">line</span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">]</span>, <span class="va">p</span><span class="op">[</span><span class="fl">4</span><span class="op">:</span><span class="fl">6</span><span class="op">]</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;3D lines [3]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:5, y:6, z:2, dx:-4, dy:-3, dz:1&gt; &lt;x:3, y:1, z:1, dx:-1, dy:3, dz:5&gt; </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3] &lt;x:6, y:2, z:4, dx:-2, dy:3, dz:1&gt; </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:2, y:1, z:2, dx:3, dy:3, dz:-1&gt;  &lt;x:6, y:2, z:5, dx:-2, dy:1, dz:-2&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3] &lt;x:1, y:6, z:4, dx:2, dy:-1, dz:2&gt; </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Construction from point and vector</span></span></span>
 <span class="r-in"><span><span class="fu">line</span><span class="op">(</span><span class="va">p</span>, <span class="fu"><a href="vec.html">vec</a></span><span class="op">(</span><span class="fl">4</span>, <span class="op">-</span><span class="fl">2</span>, <span class="fl">0</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;3D lines [6]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:5, y:6, z:2, dx:4, dy:-2, dz:0&gt; &lt;x:3, y:1, z:1, dx:4, dy:-2, dz:0&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3] &lt;x:6, y:2, z:4, dx:4, dy:-2, dz:0&gt; &lt;x:1, y:3, z:3, dx:4, dy:-2, dz:0&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [5] &lt;x:2, y:4, z:6, dx:4, dy:-2, dz:0&gt; &lt;x:4, y:5, z:5, dx:4, dy:-2, dz:0&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:2, y:1, z:2, dx:4, dy:-2, dz:0&gt; &lt;x:6, y:2, z:5, dx:4, dy:-2, dz:0&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3] &lt;x:1, y:6, z:4, dx:4, dy:-2, dz:0&gt; &lt;x:5, y:4, z:1, dx:4, dy:-2, dz:0&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [5] &lt;x:4, y:3, z:3, dx:4, dy:-2, dz:0&gt; &lt;x:3, y:5, z:6, dx:4, dy:-2, dz:0&gt;</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

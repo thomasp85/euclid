@@ -64,7 +64,7 @@ cardinality of the geometry exceeds 1.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">def</span><span class="op">(</span><span class="va">x</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S3 method for euclid_geometry</span></span>
-<span><span class="fu">def</span><span class="op">(</span><span class="va">x</span>, <span class="va">which</span>, element <span class="op">=</span> <span class="cn">NA</span>, <span class="va">...</span><span class="op">)</span></span>
+<span><span class="fu">def</span><span class="op">(</span><span class="va">x</span>, <span class="va">name</span>, which <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S3 method for euclid_affine_transformation</span></span>
 <span><span class="fu">def</span><span class="op">(</span><span class="va">x</span>, <span class="va">i</span>, <span class="va">j</span>, <span class="va">...</span><span class="op">)</span></span>
@@ -72,7 +72,7 @@ cardinality of the geometry exceeds 1.</p>
 <span><span class="fu">def</span><span class="op">(</span><span class="va">x</span>, <span class="va">...</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">value</span></span>
 <span></span>
 <span><span class="co"># S3 method for euclid_geometry</span></span>
-<span><span class="fu">def</span><span class="op">(</span><span class="va">x</span>, <span class="va">which</span>, element <span class="op">=</span> <span class="cn">NA</span>, <span class="va">...</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">value</span></span>
+<span><span class="fu">def</span><span class="op">(</span><span class="va">x</span>, <span class="va">name</span>, which <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">value</span></span>
 <span></span>
 <span><span class="co"># S3 method for euclid_affine_transformation</span></span>
 <span><span class="fu">def</span><span class="op">(</span><span class="va">x</span>, <span class="va">i</span>, <span class="va">j</span>, <span class="va">...</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">value</span></span>
@@ -90,16 +90,15 @@ cardinality of the geometry exceeds 1.</p>
 <dd><p>parameters to pass on</p></dd>
 
 
-<dt>which</dt>
+<dt>name</dt>
 <dd><p>Either a name or the index of the definition to extract, as
 matched to <code>definition_names(x)</code></p></dd>
 
 
-<dt>element</dt>
-<dd><p>For geometries with a cardinality above 1, which element of
-the geometry should the definition be extracted for. If <code>NA</code> the definition
-for all elements will be returned and the length of the returned vector will
-be <code>sum(cardinality(x))</code> (matching the return of <code>as.matrix(x)</code>)</p></dd>
+<dt>which</dt>
+<dd><p>An integer vector giving the vertex from which the definition
+should be extracted, or <code>NULL</code> to extract all
+to extract all.</p></dd>
 
 
 <dt>i, j</dt>
@@ -142,12 +141,12 @@ be <code>sum(cardinality(x))</code> (matching the return of <code>as.matrix(x)</
 <span class="r-in"><span>             <span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">4</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">4</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">def</span><span class="op">(</span><span class="va">s</span>, <span class="st">"x"</span>, <span class="fl">1L</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;exact numerics [4]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1]  3  6 10  8</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1]  8  5  4 10</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Get y for all subelements</span></span></span>
 <span class="r-in"><span><span class="fu">def</span><span class="op">(</span><span class="va">s</span>, <span class="st">"y"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;exact numerics [8]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1]  3  3  9  9  8  7 10  8</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 10  9  5  3  4 10  3  7</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Extract cell values from transformation matrices</span></span></span>
 <span class="r-in"><span><span class="va">m</span> <span class="op">&lt;-</span> <span class="fu"><a href="affine_transformation.html">affine_rotate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">pi</span><span class="op">/</span><span class="fl">2</span>, <span class="va">pi</span><span class="op">/</span><span class="fl">3</span><span class="op">)</span><span class="op">)</span></span></span>

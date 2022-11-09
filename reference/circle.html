@@ -148,39 +148,39 @@ intersect.</p></li>
 <span class="r-in"><span><span class="va">circ</span> <span class="op">&lt;-</span> <span class="fu">circle</span><span class="op">(</span><span class="va">point1</span>, <span class="va">number</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">circ</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D circles [5]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:0.161, y:0.363, r2:1&gt;  &lt;x:0.379, y:0.405, r2:2&gt; </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3] &lt;x:0.0575, y:0.577, r2:3&gt; &lt;x:0.486, y:0.0376, r2:4&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [5] &lt;x:0.404, y:0.334, r2:5&gt; </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:0.941, y:0.389, r2:1&gt;    &lt;x:0.347, y:0.385, r2:2&gt;   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3] &lt;x:0.769, y:0.873, r2:3&gt;    &lt;x:0.768, y:6.98e-06, r2:4&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [5] &lt;x:0.625, y:0.35, r2:5&gt;    </span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">circ</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="circle-1.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># integers and numerics are converted automatically</span></span></span>
 <span class="r-in"><span><span class="fu">circle</span><span class="op">(</span><span class="va">point1</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D circles [5]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:0.161, y:0.363, r2:1&gt;  &lt;x:0.379, y:0.405, r2:2&gt; </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3] &lt;x:0.0575, y:0.577, r2:3&gt; &lt;x:0.486, y:0.0376, r2:4&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [5] &lt;x:0.404, y:0.334, r2:5&gt; </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:0.941, y:0.389, r2:1&gt;    &lt;x:0.347, y:0.385, r2:2&gt;   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3] &lt;x:0.769, y:0.873, r2:3&gt;    &lt;x:0.768, y:6.98e-06, r2:4&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [5] &lt;x:0.625, y:0.35, r2:5&gt;    </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># You are free to name the input for readability</span></span></span>
 <span class="r-in"><span><span class="fu">circle</span><span class="op">(</span>center <span class="op">=</span> <span class="va">point1</span>, radius <span class="op">=</span> <span class="va">number</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D circles [5]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:0.161, y:0.363, r2:1&gt;  &lt;x:0.379, y:0.405, r2:2&gt; </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3] &lt;x:0.0575, y:0.577, r2:3&gt; &lt;x:0.486, y:0.0376, r2:4&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [5] &lt;x:0.404, y:0.334, r2:5&gt; </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:0.941, y:0.389, r2:1&gt;    &lt;x:0.347, y:0.385, r2:2&gt;   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3] &lt;x:0.769, y:0.873, r2:3&gt;    &lt;x:0.768, y:6.98e-06, r2:4&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [5] &lt;x:0.625, y:0.35, r2:5&gt;    </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Construction with 2 points</span></span></span>
 <span class="r-in"><span><span class="fu">circle</span><span class="op">(</span><span class="va">point1</span>, <span class="va">point2</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D circles [5]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:0.151, y:0.353, r2:0.000185&gt; &lt;x:0.561, y:0.591, r2:0.0677&gt;  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3] &lt;x:0.103, y:0.427, r2:0.0246&gt;   &lt;x:0.504, y:0.0758, r2:0.00179&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [5] &lt;x:0.397, y:0.243, r2:0.00832&gt; </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:0.472, y:0.648, r2:0.288&gt;  &lt;x:0.412, y:0.39, r2:0.00423&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3] &lt;x:0.871, y:0.578, r2:0.0972&gt; &lt;x:0.441, y:0.157, r2:0.131&gt; </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [5] &lt;x:0.448, y:0.564, r2:0.0774&gt;</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Construction with 3 points</span></span></span>
 <span class="r-in"><span><span class="fu">circle</span><span class="op">(</span><span class="va">point1</span>, <span class="va">point2</span>, <span class="va">point3</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D circles [5]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:0.062, y:0.448, r2:0.017&gt;    &lt;x:0.394, y:0.754, r2:0.122&gt;   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3] &lt;x:0.402, y:0.518, r2:0.122&gt;    &lt;x:0.712, y:-0.0216, r2:0.0543&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [5] &lt;x:0.242, y:0.256, r2:0.0323&gt;  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:0.808, y:1.26, r2:0.772&gt;  &lt;x:0.382, y:0.745, r2:0.131&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3] &lt;x:0.601, y:0.484, r2:0.179&gt; &lt;x:0.517, y:0.314, r2:0.161&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [5] &lt;x:1.03, y:1.05, r2:0.657&gt;  </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu">circle</span><span class="op">(</span><span class="va">point1</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, <span class="va">point1</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span>, <span class="va">point1</span><span class="op">[</span><span class="fl">3</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="euclid_plot.html">euclid_plot</a></span><span class="op">(</span><span class="va">point1</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">]</span>, col <span class="op">=</span> <span class="st">"firebrick"</span>, pch <span class="op">=</span> <span class="fl">16</span>, cex <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></span>
@@ -196,26 +196,28 @@ intersect.</p></li>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">circle</span><span class="op">(</span><span class="va">point1</span>, <span class="va">number</span>, <span class="fu"><a href="vec.html">as_vec</a></span><span class="op">(</span><span class="va">point2</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;3D circles [5]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:0.842, y:0.772, z:0.768, r2:1, dx:0.402, dy:0.625, dz:0.442&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2] &lt;x:0.908, y:0.71, z:0.86, r2:2, dx:0.328, dy:0.827, dz:0.858&gt;  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3] &lt;x:0.143, y:0.377, z:0.699, r2:3, dx:0.133, dy:0.86, dz:0.296&gt; </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [4] &lt;x:0.758, y:0.78, z:0.362, r2:4, dx:0.879, dy:0.763, dz:0.82&gt;  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [5] &lt;x:0.209, y:0.0615, z:0.704, r2:5, dx:0.52, dy:0.995, dz:0.897&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:0.849, y:0.432, z:0.411, r2:1, dx:0.637, dy:0.766, dz:0.946&gt; </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2] &lt;x:0.564, y:0.0245, z:0.178, r2:2, dx:0.826, dy:0.273, dz:0.565&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3] &lt;x:0.945, y:0.787, z:0.262, r2:3, dx:0.631, dy:0.29, dz:0.313&gt;  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [4] &lt;x:0.616, y:0.855, z:0.757, r2:4, dx:0.158, dy:0.395, dz:0.63&gt;  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [5] &lt;x:0.946, y:0.129, z:0.0595, r2:5, dx:0.324, dy:0.744, dz:0.342&gt;</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Conversion</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="plane.html">as_plane</a></span><span class="op">(</span><span class="va">circ</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;3D euclid_planes [5]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;a:-0.189, b:0.247, c:0.143, d:-0.142&gt;   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2] &lt;a:-0.0286, b:-0.137, c:0.366, d:-0.191&gt; </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3] &lt;a:0.256, b:-0.339, c:-0.412, d:0.379&gt;   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [4] &lt;a:0.227, b:-0.084, c:-0.0631, d:-0.0838&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [5] &lt;a:-0.385, b:0.158, c:-0.145, d:0.173&gt;   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;a:-0.0826, b:0.131, c:-0.114, d:0.0606&gt;    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2] &lt;a:-0.301, b:-0.0228, c:0.219, d:0.132&gt;     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3] &lt;a:-0.346, b:0.223, c:0.0439, d:0.14&gt;       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [4] &lt;a:0.0819, b:-0.0014, c:-0.29, d:0.17&gt;      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [5] &lt;a:0.00905, b:0.0173, c:-0.0178, d:-0.00974&gt;</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu"><a href="sphere.html">as_sphere</a></span><span class="op">(</span><span class="va">circ</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;3D euclid_spheres [5]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:0.538, y:0.522, z:0.799, r2:0.156&gt; &lt;x:0.569, y:0.524, z:0.763, r2:0.159&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3] &lt;x:0.536, y:0.746, z:0.641, r2:0.294&gt; &lt;x:0.731, y:0.523, z:0.605, r2:0.126&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [5] &lt;x:0.421, y:0.538, z:0.661, r2:0.274&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:0.876, y:0.683, z:0.679, r2:0.135&gt; </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2] &lt;x:0.551, y:0.546, z:0.214, r2:0.273&gt; </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3] &lt;x:0.83, y:0.543, z:0.595, r2:0.183&gt;  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [4] &lt;x:0.315, y:0.703, z:0.673, r2:0.121&gt; </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [5] &lt;x:0.156, y:0.179, z:-0.293, r2:0.751&gt;</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>
