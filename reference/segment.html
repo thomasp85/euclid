@@ -121,31 +121,31 @@ point and ending at the point defined by the start point plus the vector</p></li
 <span class="r-in"><span><span class="va">s</span> <span class="op">&lt;-</span> <span class="fu">segment</span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span>, <span class="va">p</span><span class="op">[</span><span class="fl">3</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">s</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D segments [2]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] [&lt;x:2, y:2&gt;, &lt;x:3, y:1&gt;] [&lt;x:4, y:4&gt;, &lt;x:1, y:3&gt;]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] [&lt;x:3, y:2&gt;, &lt;x:2, y:4&gt;] [&lt;x:4, y:3&gt;, &lt;x:1, y:1&gt;]</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">s</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">segment</span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span>, <span class="fu"><a href="vec.html">as_vec</a></span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="fl">3</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D segments [2]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] [&lt;x:2, y:2&gt;, &lt;x:5, y:3&gt;] [&lt;x:4, y:4&gt;, &lt;x:5, y:7&gt;]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] [&lt;x:3, y:2&gt;, &lt;x:5, y:6&gt;] [&lt;x:4, y:3&gt;, &lt;x:5, y:4&gt;]</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Flip segments</span></span></span>
 <span class="r-in"><span><span class="op">-</span><span class="va">s</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D segments [2]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] [&lt;x:3, y:1&gt;, &lt;x:2, y:2&gt;] [&lt;x:1, y:3&gt;, &lt;x:4, y:4&gt;]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] [&lt;x:2, y:4&gt;, &lt;x:3, y:2&gt;] [&lt;x:1, y:1&gt;, &lt;x:4, y:3&gt;]</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Segments can be converted to vectors, directions and lines</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="vec.html">as_vec</a></span><span class="op">(</span><span class="va">s</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D vectors [2]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:1, y:-1&gt;  &lt;x:-3, y:-1&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:-1, y:2&gt;  &lt;x:-3, y:-2&gt;</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu"><a href="direction.html">as_direction</a></span><span class="op">(</span><span class="va">s</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D directions [2]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;dx:1, dy:-1&gt;  &lt;dx:-3, dy:-1&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;dx:-1, dy:2&gt;  &lt;dx:-3, dy:-2&gt;</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu"><a href="line.html">as_line</a></span><span class="op">(</span><span class="va">s</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D lines [2]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;a:1, b:1, c:-4&gt; &lt;a:1, b:-3, c:8&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;a:-2, b:-1, c:8&gt; &lt;a:2, b:-3, c:1&gt; </span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">s</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="euclid_plot.html">euclid_plot</a></span><span class="op">(</span><span class="fu"><a href="line.html">as_line</a></span><span class="op">(</span><span class="va">s</span><span class="op">)</span>, lty <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="segment-1.png" alt="" width="700" height="433"></span>

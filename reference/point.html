@@ -143,8 +143,8 @@ locations without weights.</p></li>
 <span class="r-in"><span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu">point</span><span class="op">(</span><span class="va">num1</span>, <span class="va">num2</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">p</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D points [5]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:0.177, y:0.861&gt;  &lt;x:0.252, y:0.887&gt;  &lt;x:0.715, y:0.519&gt; </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [4] &lt;x:0.0844, y:0.523&gt; &lt;x:0.913, y:0.932&gt; </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:0.108, y:0.367&gt;  &lt;x:0.322, y:0.9&gt;    &lt;x:0.668, y:0.813&gt; </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [4] &lt;x:0.0553, y:0.618&gt; &lt;x:0.435, y:0.379&gt; </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">p</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="point-1.png" alt="" width="700" height="433"></span>
@@ -152,48 +152,48 @@ locations without weights.</p></li>
 <span class="r-in"><span><span class="co"># 3 dimensions</span></span></span>
 <span class="r-in"><span><span class="fu">point</span><span class="op">(</span><span class="va">num1</span>, <span class="va">num2</span>, <span class="va">num3</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;3D points [5]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:0.177, y:0.861, z:0.449&gt;  &lt;x:0.252, y:0.887, z:0.736&gt; </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3] &lt;x:0.715, y:0.519, z:0.679&gt;  &lt;x:0.0844, y:0.523, z:0.599&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [5] &lt;x:0.913, y:0.932, z:0.564&gt; </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:0.108, y:0.367, z:0.599&gt;  &lt;x:0.322, y:0.9, z:0.376&gt;   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3] &lt;x:0.668, y:0.813, z:0.729&gt;  &lt;x:0.0553, y:0.618, z:0.554&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [5] &lt;x:0.435, y:0.379, z:0.391&gt; </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Standard R vectors are automatically converted to exact_numeric vectors</span></span></span>
 <span class="r-in"><span><span class="fu">point</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D points [5]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:0.908, y:0.675&gt;   &lt;x:0.911, y:0.235&gt;   &lt;x:0.00189, y:0.586&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [4] &lt;x:0.576, y:0.949&gt;   &lt;x:0.583, y:0.161&gt;  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:0.76, y:0.025&gt;   &lt;x:0.853, y:0.933&gt;  &lt;x:0.663, y:0.472&gt; </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [4] &lt;x:0.787, y:0.63&gt;   &lt;x:0.718, y:0.0612&gt;</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Convert points to vectors</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="vec.html">as_vec</a></span><span class="op">(</span><span class="va">p</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D vectors [5]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:0.177, y:0.861&gt;  &lt;x:0.252, y:0.887&gt;  &lt;x:0.715, y:0.519&gt; </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [4] &lt;x:0.0844, y:0.523&gt; &lt;x:0.913, y:0.932&gt; </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:0.108, y:0.367&gt;  &lt;x:0.322, y:0.9&gt;    &lt;x:0.668, y:0.813&gt; </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [4] &lt;x:0.0553, y:0.618&gt; &lt;x:0.435, y:0.379&gt; </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Arithmetic</span></span></span>
 <span class="r-in"><span><span class="co"># Translate by adding vector</span></span></span>
 <span class="r-in"><span><span class="va">p</span> <span class="op">+</span> <span class="fu"><a href="vec.html">vec</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">7</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D points [5]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:3.18, y:7.86&gt; &lt;x:3.25, y:7.89&gt; &lt;x:3.72, y:7.52&gt; &lt;x:3.08, y:7.52&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [5] &lt;x:3.91, y:7.93&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:3.11, y:7.37&gt; &lt;x:3.32, y:7.9&gt;  &lt;x:3.67, y:7.81&gt; &lt;x:3.06, y:7.62&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [5] &lt;x:3.44, y:7.38&gt;</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Create vector by subtracting points</span></span></span>
 <span class="r-in"><span><span class="va">p</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span> <span class="op">-</span> <span class="va">p</span><span class="op">[</span><span class="fl">3</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D vectors [2]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:-0.538, y:0.341&gt; &lt;x:0.167, y:0.365&gt; </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:-0.56, y:-0.446&gt; &lt;x:0.266, y:0.282&gt; </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Sorting etc.</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/sort.html" class="external-link">sort</a></span><span class="op">(</span><span class="va">p</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D points [5]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:0.0844, y:0.523&gt; &lt;x:0.177, y:0.861&gt;  &lt;x:0.252, y:0.887&gt; </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [4] &lt;x:0.715, y:0.519&gt;  &lt;x:0.913, y:0.932&gt; </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:0.0553, y:0.618&gt; &lt;x:0.108, y:0.367&gt;  &lt;x:0.322, y:0.9&gt;   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [4] &lt;x:0.435, y:0.379&gt;  &lt;x:0.668, y:0.813&gt; </span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min</a></span><span class="op">(</span><span class="va">p</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D points [1]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:0.0844, y:0.523&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:0.0553, y:0.618&gt;</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/cumsum.html" class="external-link">cummax</a></span><span class="op">(</span><span class="va">p</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;2D points [5]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:0.177, y:0.861&gt;  &lt;x:0.177, y:0.861&gt;  &lt;x:0.177, y:0.861&gt; </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [4] &lt;x:0.0844, y:0.523&gt; &lt;x:0.0844, y:0.523&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:0.108, y:0.367&gt;  &lt;x:0.108, y:0.367&gt;  &lt;x:0.108, y:0.367&gt; </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [4] &lt;x:0.0553, y:0.618&gt; &lt;x:0.0553, y:0.618&gt;</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/rank.html" class="external-link">rank</a></span><span class="op">(</span><span class="va">p</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 2 3 4 1 5</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 2 3 5 1 4</span>
 <span class="r-in"><span><span class="va">p</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span> <span class="op">&lt;</span> <span class="va">p</span><span class="op">[</span><span class="fl">3</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1]  TRUE FALSE</span>
 <span class="r-in"><span></span></span>

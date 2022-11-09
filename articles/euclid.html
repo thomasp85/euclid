@@ -190,8 +190,8 @@
 <p>You might have paused at the output of <code><a href="../reference/def.html">def()</a></code>:</p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/def.html">def</a></span><span class="op">(</span><span class="va">tri</span>, <span class="st">'x'</span><span class="op">)</span></span>
-<span><span class="co">#&gt; &lt;exact numerics [1]&gt;</span></span>
-<span><span class="co">#&gt; [1] 6</span></span></code></pre></div>
+<span><span class="co">#&gt; &lt;exact numerics [3]&gt;</span></span>
+<span><span class="co">#&gt; [1] 0 6 2</span></span></code></pre></div>
 <p>This doesn’t look like a standard R vector. It isn’t! The output is an exact numeric, which is a new type of numeric vector introduced with euclid. The reason for the inclusion of this is that floating points can cause all types of issues with compounding imprecision. Normally this is not an issue in programming (until it is), but in computational geometry it is an absolute nightmare to deal with. Imagine creating a plane based on three points in 3D space, only to find that one of the points doesn’t lie on that plane… not fun!</p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Floating point issues at play</span></span>
