@@ -1,9 +1,9 @@
-pandoc: 2.7.3
+pandoc: 2.19.2
 pkgdown: 2.0.6
 pkgdown_sha: ~
 articles:
   euclid: euclid.html
-last_built: 2022-11-09T08:04Z
+last_built: 2022-12-02T13:27Z
 urls:
   reference: https://r-euclid.com/reference
   article: https://r-euclid.com/articles

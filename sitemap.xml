@@ -40,6 +40,9 @@
     <loc>https://r-euclid.com/reference/bisector.html</loc>
   </url>
   <url>
+    <loc>https://r-euclid.com/reference/boolean_operations.html</loc>
+  </url>
+  <url>
     <loc>https://r-euclid.com/reference/centroid.html</loc>
   </url>
   <url>
@@ -68,9 +71,6 @@
   </url>
   <url>
     <loc>https://r-euclid.com/reference/euclid-package.html</loc>
-  </url>
-  <url>
-    <loc>https://r-euclid.com/reference/euclid_extend.html</loc>
   </url>
   <url>
     <loc>https://r-euclid.com/reference/euclid_geometry.html</loc>

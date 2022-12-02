@@ -55,7 +55,7 @@ supports centroid calculations for triangles, tetrahedrons and 2-4 points</p>
     </div>
 
     <div id="ref-usage">
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">centroid</span><span class="op">(</span><span class="va">x</span>, y <span class="op">=</span> <span class="cn">NULL</span>, z <span class="op">=</span> <span class="cn">NULL</span>, t <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">centroid</span><span class="op">(</span><span class="va">x</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div id="arguments">
@@ -65,8 +65,11 @@ supports centroid calculations for triangles, tetrahedrons and 2-4 points</p>
 are provided</p></dd>
 
 
-<dt>y, z, t</dt>
-<dd><p>Vector of points</p></dd>
+<dt>...</dt>
+<dd><p>arguments passed on to methods. Specifically the method for
+<code>euclid_geometry</code> vectors accept up to three additional vectors of
+<code>euclid_point</code> (<code>y</code>, <code>z</code>, and <code>t</code> arguments) if <code>x</code> is a <code>euclid_point</code>
+vector</p></dd>
 
 </dl></div>
     <div id="value">

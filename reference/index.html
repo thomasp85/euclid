@@ -207,6 +207,14 @@
         </td>
         <td><p>Query whether geometries intersect</p></td>
       </tr></tbody><tbody><tr><th colspan="2">
+          <h2 id="boolean-operations">Boolean operations <a href="#boolean-operations" class="anchor" aria-hidden="true"></a></h2>
+          <p class="section-desc"></p><p>While euclid only provides intersection methods for its data types it provides generics that can be used by extension packages to add onto it. See e.g. the polyclid package that provides the full set of 2D boolean set operations for polygons and polylines.</p>
+        </th>
+      </tr></tbody><tbody><tr><td>
+          <p><code><a href="boolean_operations.html">union()</a></code> <code><a href="boolean_operations.html">difference()</a></code> <code><a href="boolean_operations.html">symmetric_difference()</a></code> <code><a href="boolean_operations.html">complement()</a></code> </p>
+        </td>
+        <td><p>Boolean operations on geometries</p></td>
+      </tr></tbody><tbody><tr><th colspan="2">
           <h2 id="measures">Measures <a href="#measures" class="anchor" aria-hidden="true"></a></h2>
           <p class="section-desc"></p><p>Measures on geometries such as area, length, and volume, cannot always be given in exact numbers due to reliance on square roots, pi, and other inexact operations. Because of this they are here provided as approximate measures in the sense that they are subjected to the imprecisions of floating point arithmetic. Further, pairwise measures such as distance is given as well.</p>
         </th>

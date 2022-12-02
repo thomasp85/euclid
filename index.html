@@ -84,6 +84,7 @@
 <a class="anchor" aria-label="anchor" href="#euclid-"></a>
 </h1></div>
 <!-- badges: start -->
+
 <p>The purpose of euclid is to provide a new unified foundation for computational geometry in R. It provides new data types for common low level geometric concepts such as lines, planes, points, triangles, etc. as well as a core of functionality relates to these primitives. Specialised geometric algorithms are intended to extend this package so that e.g. Tessellation will live in it’s own package but use the foundation laid out in euclid.</p>
 <p>At its core euclid is an interface to the CGAL library for computational geometry. More specifically, it provides access to the functionality in the <a href="https://doc.cgal.org/4.14.3/Kernel_23/index.html" class="external-link">2D and 3D Linear Geometry Kernel</a>. The CGAL foundation means that computations with euclid are exact and free of the imprecision attached to working with floating point numbers. This is very important for geometry since floating point errors can compound and lead to failures in geometric predicates at the core of many geometric algorithms. To achieve this, data in euclid is never converted to R data structures but remain as pointers to CGAL structures unless specifically converted to numerics (in which case the floating point world kicks in)</p>
 <div class="section level2">
@@ -99,7 +100,7 @@
 </h2>
 <p>The core of euclid is a set of new primitive vector types that model 2 and 3 dimensional geometric objects. The following types are present:</p>
 <div class="section level3">
-<h3 id="2-and-3-dimensions">2 and 3 dimensions<a class="anchor" aria-label="anchor" href="#2-and-3-dimensions"></a>
+<h3 id="id_2-and-3-dimensions">2 and 3 dimensions<a class="anchor" aria-label="anchor" href="#id_2-and-3-dimensions"></a>
 </h3>
 <ul>
 <li><p>Circles</p></li>
@@ -114,12 +115,14 @@
 </ul>
 </div>
 <div class="section level3">
-<h3 id="2-dimensions">2 dimensions<a class="anchor" aria-label="anchor" href="#2-dimensions"></a>
+<h3 id="id_2-dimensions">2 dimensions<a class="anchor" aria-label="anchor" href="#id_2-dimensions"></a>
 </h3>
-<ul><li>Iso rectangles</li></ul>
+<ul>
+<li>Iso rectangles</li>
+</ul>
 </div>
 <div class="section level3">
-<h3 id="3-dimensions">3 dimensions<a class="anchor" aria-label="anchor" href="#3-dimensions"></a>
+<h3 id="id_3-dimensions">3 dimensions<a class="anchor" aria-label="anchor" href="#id_3-dimensions"></a>
 </h3>
 <ul>
 <li><p>Iso cubes</p></li>
@@ -205,7 +208,8 @@
 <span><span class="fu"><a href="reference/euclid_plot.html">euclid_plot</a></span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="va">p</span> <span class="op"><a href="reference/location_predicates.html">%is_inside%</a></span> <span class="va">t</span><span class="op">]</span>, cex <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <p><img src="reference/figures/README-unnamed-chunk-3-1.png" width="100%"></p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Area of t (cannot be given exact for all geometries so is returned as numerics)</span></span>
+<code class="sourceCode R"><span></span>
+<span><span class="co"># Area of t (cannot be given exact for all geometries so is returned as numerics)</span></span>
 <span><span class="fu"><a href="reference/geometry_measures.html">approx_area</a></span><span class="op">(</span><span class="va">t</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] -4.531123</span></span></code></pre></div>
 </div>
@@ -259,7 +263,7 @@
 <div class="dev-status">
 <h2 data-toc-skip>Dev status</h2>
 <ul class="list-unstyled">
-<li><a href="https://github.com/thomasp85/euclid/actions" class="external-link"><img src="https://github.com/thomasp85/euclid/workflows/R-CMD-check/badge.svg" alt="R-CMD-check"></a></li>
+<li><a href="https://github.com/thomasp85/euclid/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/thomasp85/euclid/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a></li>
 <li><a href="https://codecov.io/gh/thomasp85/euclid?branch=master" class="external-link"><img src="https://codecov.io/gh/thomasp85/euclid/branch/master/graph/badge.svg" alt="Codecov test coverage"></a></li>
 </ul>
 </div>

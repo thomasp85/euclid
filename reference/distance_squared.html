@@ -67,15 +67,19 @@ that the value of <code>mat[i, j]</code> corresponds to the distance between <co
     </div>
 
     <div id="ref-usage">
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">distance_squared</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">distance_squared</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">approx_distance_matrix</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">approx_distance_matrix</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div id="arguments">
     <h2>Arguments</h2>
     <dl><dt>x, y</dt>
-<dd><p>eometry vectors or bounding boxes</p></dd>
+<dd><p>geometry vectors or bounding boxes</p></dd>
+
+
+<dt>...</dt>
+<dd><p>arguments passed on to methods</p></dd>
 
 </dl></div>
     <div id="value">
@@ -104,16 +108,16 @@ numeric matrix for <code>distance_matrix()</code></p>
 <span class="r-in"><span><span class="co"># Pairwise exact distance</span></span></span>
 <span class="r-in"><span><span class="fu">distance_squared</span><span class="op">(</span><span class="va">l</span>, <span class="va">r</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;exact numerics [5]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1]  157.63491   24.07406  395.60949 1848.17610   40.93774</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 2300.2451  626.4621 1961.1690 2516.1183  774.9304</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># All distances</span></span></span>
 <span class="r-in"><span><span class="fu">approx_distance_matrix</span><span class="op">(</span><span class="va">l</span>, <span class="va">r</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>          [,1]      [,2]     [,3]     [,4]      [,5]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] 12.55527 26.658268 21.40358 19.73778 22.674628</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2,] 40.95328  4.906533 14.32079 25.05417  6.102850</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] 21.87659  5.458353 19.88993 29.19050 27.986348</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [4,] 55.18651 20.763573 33.03382 42.99042 14.575128</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [5,] 31.41136 20.574832 31.30957 20.18206  6.398261</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>           [,1]     [,2]      [,3]     [,4]     [,5]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] 47.960871 11.77230  7.067102 22.63009 32.27619</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2,] 50.296266 25.02923 14.791533 25.52748 33.71993</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3,]  8.793802 27.03454 44.285088  7.28290 15.03493</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [4,] 65.267169 65.02734 55.404010 50.16092 38.73310</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [5,]  2.109169 34.70080 30.812382 29.80264 27.83757</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>
