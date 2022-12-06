@@ -3,7 +3,7 @@ pkgdown: 2.0.6
 pkgdown_sha: ~
 articles:
   euclid: euclid.html
-last_built: 2022-12-02T13:27Z
+last_built: 2022-12-06T12:42Z
 urls:
   reference: https://r-euclid.com/reference
   article: https://r-euclid.com/articles
