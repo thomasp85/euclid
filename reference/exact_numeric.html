@@ -57,6 +57,7 @@ before use."><meta property="og:image" content="https://r-euclid.com/reference/f
     <a class="external-link dropdown-item" href="https://polyclid.r-euclid.com">Polyclid</a>
     <div class="dropdown-divider"></div>
     <h6 class="dropdown-header" data-toc-skip>Utilities</h6>
+    <a class="external-link dropdown-item" href="https://boundaries.r-euclid.com">Boundaries</a>
     <a class="external-link dropdown-item" href="https://orion.r-euclid.com">Orion</a>
   </div>
 </li>
@@ -131,7 +132,7 @@ non-finite value will be converted to that.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># Standard use</span></span></span>
 <span class="r-in"><span><span class="fu">exact_numeric</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;exact numerics [5]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.6848425 0.9838710 0.8859091 0.3770194 0.5905140</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.6097104 0.3787757 0.6900914 0.9322717 0.4997023</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Non-finite numbers are all converted to NA</span></span></span>
 <span class="r-in"><span><span class="fu">exact_numeric</span><span class="op">(</span><span class="cn">NaN</span><span class="op">)</span></span></span>

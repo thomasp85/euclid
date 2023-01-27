@@ -41,6 +41,7 @@ radius. if the radius is 0 it is considered to be degenerate."><meta property="o
     <a class="external-link dropdown-item" href="https://polyclid.r-euclid.com">Polyclid</a>
     <div class="dropdown-divider"></div>
     <h6 class="dropdown-header" data-toc-skip>Utilities</h6>
+    <a class="external-link dropdown-item" href="https://boundaries.r-euclid.com">Boundaries</a>
     <a class="external-link dropdown-item" href="https://orion.r-euclid.com">Orion</a>
   </div>
 </li>
@@ -135,26 +136,26 @@ with a squared radius set to the numeric</p></li>
 <span class="r-in"><span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="point.html">point</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">8</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">8</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">8</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">sphere</span><span class="op">(</span><span class="va">p</span>, <span class="fl">4</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;3D euclid_spheres [8]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:1, y:7, z:6, r2:4&gt; &lt;x:4, y:2, z:4, r2:4&gt; &lt;x:3, y:6, z:5, r2:4&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [4] &lt;x:8, y:3, z:7, r2:4&gt; &lt;x:7, y:1, z:3, r2:4&gt; &lt;x:2, y:4, z:1, r2:4&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [7] &lt;x:5, y:8, z:8, r2:4&gt; &lt;x:6, y:5, z:2, r2:4&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:1, y:3, z:6, r2:4&gt; &lt;x:7, y:8, z:8, r2:4&gt; &lt;x:5, y:1, z:5, r2:4&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [4] &lt;x:2, y:2, z:1, r2:4&gt; &lt;x:8, y:4, z:7, r2:4&gt; &lt;x:4, y:5, z:3, r2:4&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [7] &lt;x:6, y:7, z:4, r2:4&gt; &lt;x:3, y:6, z:2, r2:4&gt;</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">sphere</span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span>, <span class="va">p</span><span class="op">[</span><span class="fl">3</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span>, <span class="va">p</span><span class="op">[</span><span class="fl">5</span><span class="op">:</span><span class="fl">6</span><span class="op">]</span>, <span class="va">p</span><span class="op">[</span><span class="fl">7</span><span class="op">:</span><span class="fl">8</span><span class="op">]</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;3D euclid_spheres [2]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:1.75, y:-3.5, z:15, r2:192&gt;   &lt;x:-0.1, y:11.9, z:10.5, r2:157&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:4.41, y:4.46, z:6.19, r2:13.8&gt; &lt;x:-14.9, y:3.9, z:19.3, r2:624&gt; </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">sphere</span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span>, <span class="va">p</span><span class="op">[</span><span class="fl">3</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span>, <span class="va">p</span><span class="op">[</span><span class="fl">5</span><span class="op">:</span><span class="fl">6</span><span class="op">]</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;3D euclid_spheres [2]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:-2, y:-3.5, z:7.5, r2:122&gt;     &lt;x:6.59, y:7.44, z:3.07, r2:37.2&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:4.37, y:4.07, z:6.84, r2:13.2&gt; &lt;x:3.32, y:-4.2, z:13.2, r2:190&gt; </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">sphere</span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span>, <span class="va">p</span><span class="op">[</span><span class="fl">3</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;3D euclid_spheres [2]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:2, y:6.5, z:5.5, r2:1.5&gt; &lt;x:6, y:2.5, z:5.5, r2:6.5&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:3, y:2, z:5.5, r2:5.25&gt;   &lt;x:4.5, y:5, z:4.5, r2:27.5&gt;</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">circ</span> <span class="op">&lt;-</span> <span class="fu"><a href="circle.html">circle</a></span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, <span class="fu"><a href="vec.html">as_vec</a></span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span><span class="op">)</span>, <span class="fl">6</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">sphere</span><span class="op">(</span><span class="va">circ</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;3D euclid_spheres [1]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:1, y:7, z:6, r2:6&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;x:1, y:3, z:6, r2:6&gt;</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

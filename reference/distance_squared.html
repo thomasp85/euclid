@@ -49,6 +49,7 @@ y[j]."><meta property="og:image" content="https://r-euclid.com/reference/figures
     <a class="external-link dropdown-item" href="https://polyclid.r-euclid.com">Polyclid</a>
     <div class="dropdown-divider"></div>
     <h6 class="dropdown-header" data-toc-skip>Utilities</h6>
+    <a class="external-link dropdown-item" href="https://boundaries.r-euclid.com">Boundaries</a>
     <a class="external-link dropdown-item" href="https://orion.r-euclid.com">Orion</a>
   </div>
 </li>
@@ -124,16 +125,16 @@ numeric matrix for <code>distance_matrix()</code></p>
 <span class="r-in"><span><span class="co"># Pairwise exact distance</span></span></span>
 <span class="r-in"><span><span class="fu">distance_squared</span><span class="op">(</span><span class="va">l</span>, <span class="va">r</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;exact numerics [5]&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1351.495386  905.515760    4.352539  780.386585 1665.049825</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1]  421.77716 2752.98285 4091.17283   42.85453  434.08593</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># All distances</span></span></span>
 <span class="r-in"><span><span class="fu">approx_distance_matrix</span><span class="op">(</span><span class="va">l</span>, <span class="va">r</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           [,1]     [,2]      [,3]      [,4]      [,5]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] 36.762690 20.05820 31.364947 19.538215  2.847493</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2,] 37.120814 30.09179 23.021301  9.645442  8.766938</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3,]  5.125550 35.18869  2.086274 34.275075 12.853182</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [4,] 31.449756 23.26011 27.252922 27.935400  5.103690</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [5,]  6.091976 60.94797 33.009602 52.154780 40.805022</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          [,1]        [,2]     [,3]      [,4]      [,5]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] 20.53721 37.29638945 31.05899  6.438624 16.561279</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2,] 50.63798 52.46887505 79.76332 43.295951  1.068073</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] 24.33127 21.95942727 63.96228 29.736150 24.283498</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [4,] 13.73086 30.42585356 15.92796  6.546337 33.089933</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [5,] 13.29732  0.05472641 23.98094 14.912519 20.834729</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>
