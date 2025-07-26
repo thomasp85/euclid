@@ -170,7 +170,7 @@ has_intersection <- function(x, y, ...) {
 }
 #' @export
 has_intersection.default <- function(x, y, ...) {
-  !vapply(intersection(x, y), logical(1L), is.null)
+  !vapply(intersection(x, y), is.null, logical(1L))
 }
 #' @export
 has_intersection.euclid_geometry <- function(x, y, ...) {
