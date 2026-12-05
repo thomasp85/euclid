@@ -2,6 +2,10 @@
 
 #include "cran.h"
 
+// Make the Boost symbols used by CGAL 5.5 available before its kernel headers.
+#include <boost/mpl/if.hpp>
+#include <boost/next_prior.hpp>
+
 #include <CGAL/Exact_predicates_exact_constructions_kernel.h>
 #include <CGAL/Circle_2.h>
 #include <CGAL/Circle_3.h>
