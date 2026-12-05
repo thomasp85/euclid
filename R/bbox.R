@@ -8,6 +8,7 @@
 #' are defined in regular floating point precision. Bounding boxes can be
 #' compared for equality and be tested for whether they overlap. Adding bounding
 #' boxes together will give the bounding box containing both.
+#' `as.matrix()` names the minimum and maximum columns for each coordinate axis.
 #'
 #' @param ... Either a vector of geometries or a range of numeric vectors (4 for
 #' 2D bounding boxes and 6 for 3D) interpreted in the order xmin, ymin, zmin,
@@ -93,7 +94,10 @@ as_bbox.euclid_bbox <- function(x) {
 }
 #' @export
 as.matrix.euclid_bbox <- function(x, ...) {
-  bbox_to_matrix(get_ptr(x))
+  result <- bbox_to_matrix(get_ptr(x))
+  axes <- c("x", "y", "z")[seq_len(dim(x))]
+  colnames(result) <- c(paste0(axes, "min"), paste0(axes, "max"))
+  result
 }
 #' @export
 as.character.euclid_bbox <- function(x, ...) {
