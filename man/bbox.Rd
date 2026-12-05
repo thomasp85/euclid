@@ -33,6 +33,7 @@ geometries cannot always be given exact (e.g. for circles), bounding boxes
 are defined in regular floating point precision. Bounding boxes can be
 compared for equality and be tested for whether they overlap. Adding bounding
 boxes together will give the bounding box containing both.
+\code{as.matrix()} names the minimum and maximum columns for each coordinate axis.
 }
 \examples{
 # Construction
