@@ -105,6 +105,43 @@ as_vec.euclid_line <- function(x) {
   vec(x)
 }
 
+#' Find the other coordinate on a 2D line
+#'
+#' Solve the line equation for the unknown coordinate at a given horizontal or
+#' vertical position.
+#'
+#' @param line A vector of two-dimensional [lines][line()].
+#' @param x,y The known coordinates as numeric or [exact_numeric()] vectors.
+#'
+#' @return An [exact_numeric()] vector. The shorter input is recycled, and a
+#'   zero-length input gives a zero-length result. Missing inputs and positions
+#'   without a unique solution give `NA`. In particular, `x_at_y()` is undefined
+#'   on horizontal lines and `y_at_x()` is undefined on vertical lines.
+#'
+#' @examples
+#' l <- line(2, -3, 1)
+#' y_at_x(l, c(0, 1))
+#' x_at_y(l, exact_numeric(1) / 3)
+#'
+#' @export
+x_at_y <- function(line, y) {
+  line_coordinate(line, y, "b", "a")
+}
+
+#' @rdname x_at_y
+#' @export
+y_at_x <- function(line, x) {
+  line_coordinate(line, x, "a", "b")
+}
+
+line_coordinate <- function(line, value, coefficient, divisor) {
+  if (!is_line(line) || dim(line) != 2L) {
+    cli_abort("{.arg line} must be a 2D line vector")
+  }
+  value <- as_exact_numeric(value)
+  -(def(line, coefficient) * value + def(line, "c")) / def(line, divisor)
+}
+
 # Misc --------------------------------------------------------------------
 
 #' @export
