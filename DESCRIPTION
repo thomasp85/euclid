@@ -37,7 +37,9 @@ Suggests:
     knitr,
     covr,
     testthat,
-    rmarkdown
+    rmarkdown,
+    roxygen2,
+    usethis
 VignetteBuilder: knitr
 Remotes: 
     dickoa/cgalh
